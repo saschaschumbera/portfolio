@@ -57,7 +57,7 @@ export default function Contact() {
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--accent)"; }}
           >
             <Mail size={16} />
-            kontakt@sascha-schumbera.de
+            kontakt [at] sascha-schumbera.de
           </motion.a>
 
           {/* Divider */}
