@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useIsMounted } from "@/hooks/useIsMounted";
-import { FileText, Mail, MessageCircle } from "lucide-react";
+import { Briefcase, FileText, GraduationCap, Mail, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { useLang } from "./LanguageProvider";
 import { t } from "@/lib/translations";
@@ -33,77 +33,114 @@ export default function Hero() {
   const tx = t[lang].hero;
 
   return (
-    <section className="px-6 pt-28 pb-16 md:pt-44 md:pb-28">
-      <motion.div
-        initial={mounted ? { opacity: 0, y: 16 } : false}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        <div className="flex items-center gap-4 mb-8">
-          <Image
-            src="/profile.jpg"
-            alt="Sascha Schumbera"
-            width={96}
-            height={96}
-            sizes="(min-width: 768px) 96px, 72px"
-            className="w-18 h-18 md:w-24 md:h-24 shrink-0 rounded-full object-cover object-top"
-            priority
-          />
-          <div>
-            <h1 className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
-              Sascha Schumbera
-            </h1>
-            <p className="text-xs" style={{ color: "var(--text-3)" }}>AI Developer</p>
-          </div>
-        </div>
+    <section className="relative px-6 pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+      {/* Weiche Farbflaechen im Hintergrund */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full blur-3xl" style={{ background: "var(--glow-1)" }} />
+        <div className="absolute top-1/2 -left-32 w-[24rem] h-[24rem] rounded-full blur-3xl" style={{ background: "var(--glow-2)" }} />
+      </div>
 
-        <p
-          className="text-[2rem] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08] max-w-4xl mb-8"
-          style={{ color: "var(--text-1)" }}
+      <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 md:gap-10 items-center">
+        <motion.div
+          initial={mounted ? { opacity: 0, y: 16 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="md:col-span-7 order-2 md:order-1"
         >
-          {tx.headline}
-        </p>
+          <p className="inline-flex items-center gap-2 text-sm font-medium mb-6 px-3.5 py-1.5 rounded-full"
+             style={{ background: "var(--sage-soft)", color: "var(--sage)" }}>
+            <span className="relative flex w-2 h-2">
+              <span className="absolute inset-0 rounded-full animate-ping opacity-60" style={{ background: "var(--sage)" }} />
+              <span className="relative w-2 h-2 rounded-full" style={{ background: "var(--sage)" }} />
+            </span>
+            {tx.available}
+          </p>
 
-        <p className="text-base md:text-lg leading-relaxed max-w-2xl mb-4" style={{ color: "var(--text-2)" }}>
-          {tx.intro}
-        </p>
-        <p className="text-sm max-w-2xl mb-10" style={{ color: "var(--text-3)" }}>
-          {tx.meta}
-        </p>
+          <h1 className="font-display text-2xl md:text-3xl mb-3" style={{ color: "var(--accent)" }}>
+            {tx.greeting} <span className="inline-block origin-[70%_70%] chatbot-wave">👋</span>
+          </h1>
+          <p className="font-display text-[2.2rem] sm:text-5xl md:text-[3.6rem] font-medium tracking-tight leading-[1.08] mb-7"
+             style={{ color: "var(--text-1)" }}>
+            {tx.headline}
+          </p>
+          <p className="text-base md:text-lg leading-relaxed max-w-2xl mb-9" style={{ color: "var(--text-2)" }}>
+            {tx.intro}
+          </p>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a
-            href={`mailto:kontakt@sascha-schumbera.de?subject=${encodeURIComponent(tx.cvSubject)}`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-opacity hover:opacity-85"
-            style={{ background: "var(--text-1)", color: "var(--bg-base)" }}
-          >
-            <FileText size={14} />
-            {tx.cvRequest}
-          </a>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event("chatbot:open"))}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-colors hover:border-[var(--text-3)]"
-            style={{ border: "1px solid var(--border)", color: "var(--text-1)" }}
-          >
-            <MessageCircle size={14} />
-            {tx.askBot}
-          </button>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-3 mb-8">
+            <a
+              href="mailto:kontakt@sascha-schumbera.de"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors"
+              style={{ background: "var(--accent)", color: "#fff", boxShadow: "var(--shadow)" }}
+            >
+              <Mail size={16} />
+              {tx.writeMe}
+            </a>
+            <a
+              href={`mailto:kontakt@sascha-schumbera.de?subject=${encodeURIComponent(tx.cvSubject)}`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors hover:border-[var(--accent)]"
+              style={{ background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-1)" }}
+            >
+              <FileText size={16} />
+              {tx.cvRequest}
+            </a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("chatbot:open"))}
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-full text-sm font-medium transition-colors text-[var(--text-2)] hover:text-[var(--accent)]"
+            >
+              <MessageCircle size={16} />
+              {tx.askBot}
+            </button>
+          </div>
+
+          <div className="flex items-center gap-4">
             {socials.map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
                 href={href}
                 aria-label={label}
-                className="transition-colors duration-200 text-[var(--text-3)] hover:text-[var(--text-1)]"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors text-[var(--text-2)] hover:text-[var(--accent)]"
+                style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
               >
                 <Icon />
               </a>
             ))}
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={mounted ? { opacity: 0, scale: 0.96 } : false}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="md:col-span-5 order-1 md:order-2 flex justify-center"
+        >
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem]">
+            <div aria-hidden="true" className="absolute inset-0 rounded-[2.5rem] rotate-6"
+                 style={{ background: "var(--accent-soft)" }} />
+            <Image
+              src="/profile.jpg"
+              alt="Sascha Schumbera"
+              width={480}
+              height={480}
+              sizes="(min-width: 768px) 352px, (min-width: 640px) 320px, 256px"
+              className="relative w-full h-full rounded-[2.5rem] object-cover object-top"
+              style={{ boxShadow: "var(--shadow)" }}
+              priority
+            />
+            <div className="absolute -left-6 bottom-10 flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium"
+                 style={{ background: "var(--bg-card)", color: "var(--text-1)", boxShadow: "var(--shadow)", border: "1px solid var(--border)" }}>
+              <Briefcase size={15} style={{ color: "var(--accent)" }} />
+              {tx.badgeRole}
+            </div>
+            <div className="absolute -right-4 top-8 flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium"
+                 style={{ background: "var(--bg-card)", color: "var(--text-1)", boxShadow: "var(--shadow)", border: "1px solid var(--border)" }}>
+              <GraduationCap size={15} style={{ color: "var(--sage)" }} />
+              {tx.badgeStudy}
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

@@ -21,39 +21,39 @@ export default function Contact() {
   const tx = t[lang].contact;
 
   return (
-    <section id="contact" className="px-6 pt-8 pb-28" ref={ref}>
+    <section id="contact" className="px-6 py-20 md:py-28" ref={ref}>
       <motion.div
         initial={mounted ? { opacity: 0, y: 24 } : false}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto pt-10"
-        style={{ borderTop: "1px solid var(--border)" }}
+        className="relative max-w-4xl mx-auto rounded-[2rem] px-6 py-12 sm:px-12 md:py-16 text-center overflow-hidden"
+        style={{ background: "var(--accent-soft)" }}
       >
-        <p className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: "var(--text-3)" }}>
-          {tx.tag}
-        </p>
-        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight mb-4" style={{ color: "var(--text-1)" }}>
+        <div aria-hidden="true" className="absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl" style={{ background: "var(--glow-2)" }} />
+        <p className="relative text-4xl mb-4" aria-hidden="true">☕</p>
+        <p className="relative text-sm font-semibold mb-3" style={{ color: "var(--accent)" }}>{tx.tag}</p>
+        <h2 className="relative font-display text-3xl md:text-5xl font-medium tracking-tight mb-5" style={{ color: "var(--text-1)" }}>
           {tx.heading}
         </h2>
-        <p className="text-base max-w-xl leading-relaxed mb-10" style={{ color: "var(--text-2)" }}>
+        <p className="relative text-base md:text-lg max-w-xl mx-auto leading-relaxed mb-10" style={{ color: "var(--text-2)" }}>
           {tx.subheading}
         </p>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-8">
+        <div className="relative flex flex-wrap items-center justify-center gap-3 mb-8">
           <a
             href="mailto:kontakt@sascha-schumbera.de"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-opacity hover:opacity-85"
-            style={{ background: "var(--text-1)", color: "var(--bg-base)" }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors hover:bg-[var(--accent-h)]"
+            style={{ background: "var(--accent)", color: "#fff", boxShadow: "var(--shadow)" }}
           >
-            <Mail size={15} />
-            kontakt [at] sascha-schumbera.de
+            <Mail size={16} />
+            kontakt@sascha-schumbera.de
           </a>
           {links.map(({ href, label }) => (
             <a
               key={label}
               href={href}
-              className="inline-flex items-center gap-1 text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-current"
-              style={{ color: "var(--text-1)" }}
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-full text-sm font-semibold transition-colors hover:text-[var(--accent)]"
+              style={{ background: "var(--bg-card)", color: "var(--text-1)", border: "1px solid var(--border)" }}
             >
               {label}
               <ArrowUpRight size={14} />
@@ -61,8 +61,8 @@ export default function Contact() {
           ))}
         </div>
 
-        <p className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-3)" }}>
-          <MapPin size={12} />
+        <p className="relative flex items-center justify-center gap-1.5 text-sm" style={{ color: "var(--text-2)" }}>
+          <MapPin size={14} />
           {tx.location}
         </p>
       </motion.div>

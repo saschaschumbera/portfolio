@@ -354,8 +354,8 @@ export default function ChatBot() {
                   aria-label={isEN ? "Open chat" : "Chat öffnen"}
                 >
                   <span className="flex items-center gap-1.5 mb-0.5">
-                    <Sparkles size={13} className="text-[#6366f1]" />
-                    <span className="text-[11px] font-semibold tracking-wide uppercase text-[#6366f1]">
+                    <Sparkles size={13} className="text-(--accent)" />
+                    <span className="text-[11px] font-semibold tracking-wide uppercase text-(--accent)">
                       {isEN ? "AI Assistant" : "KI-Assistent"}
                     </span>
                   </span>
@@ -394,15 +394,15 @@ export default function ChatBot() {
         </AnimatePresence>
         {!open && (
           <>
-            <span className="absolute inset-0 rounded-full bg-[#6366f1] animate-ping opacity-75" style={{ pointerEvents: "none" }} />
-            <span className="absolute inset-0 rounded-full bg-[#6366f1] animate-ping opacity-75" style={{ pointerEvents: "none", animationDelay: "0.75s" }} />
+            <span className="absolute inset-0 rounded-full bg-(--accent) animate-ping opacity-75" style={{ pointerEvents: "none" }} />
+            <span className="absolute inset-0 rounded-full bg-(--accent) animate-ping opacity-75" style={{ pointerEvents: "none", animationDelay: "0.75s" }} />
           </>
         )}
         <button
           type="button"
           onTouchEnd={onButtonTouchEnd}
           onClick={onButtonClick}
-          className="absolute inset-0 rounded-full bg-[#6366f1] text-white shadow-lg shadow-[#6366f1]/30 flex items-center justify-center"
+          className="absolute inset-0 rounded-full bg-(--accent) text-white shadow-lg shadow-(--accent)/30 flex items-center justify-center"
           style={{
             WebkitTapHighlightColor: "transparent",
             cursor: "pointer",
@@ -416,7 +416,7 @@ export default function ChatBot() {
           {open ? <X size={22} /> : (
             <span className="relative chatbot-wave" style={{ pointerEvents: "none" }}>
               <Bot size={22} />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#22c55e] border border-[#6366f1]" />
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#22c55e] border border-(--accent)" />
             </span>
           )}
         </button>
@@ -456,8 +456,8 @@ export default function ChatBot() {
         >
             {/* Header */}
             <div className="flex items-center gap-3 px-4 py-3" style={{ borderBottom: "1px solid var(--border)", background: "color-mix(in srgb, var(--bg-card) 80%, transparent)" }}>
-              <div className="w-8 h-8 rounded-full bg-[#6366f1]/15 border border-[#6366f1]/30 flex items-center justify-center">
-                <Bot size={15} className="text-[#6366f1]" />
+              <div className="w-8 h-8 rounded-full bg-(--accent)/15 border border-(--accent)/30 flex items-center justify-center">
+                <Bot size={15} className="text-(--accent)" />
               </div>
               <div>
                 <p className="text-sm sm:text-[15px] font-semibold" style={{ color: "var(--text-1)" }}>{isEN ? "Sascha's Assistant" : "Sascha's Assistent"}</p>
@@ -465,7 +465,7 @@ export default function ChatBot() {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
                   <p className="text-xs sm:text-sm" style={{ color: "var(--text-3)" }}>Online</p>
                   {semanticStatus === "ready" && (
-                    <span className="flex items-center gap-1 text-xs sm:text-sm font-medium text-[#6366f1]" title={isEN ? "AI semantic search active" : "KI-Semantiksuche aktiv"}>
+                    <span className="flex items-center gap-1 text-xs sm:text-sm font-medium text-(--accent)" title={isEN ? "AI semantic search active" : "KI-Semantiksuche aktiv"}>
                       <span style={{ color: "var(--text-3)" }}>·</span>
                       <Sparkles size={12} />
                       {isEN ? "Semantic search" : "Semantische Suche"}
@@ -500,7 +500,7 @@ export default function ChatBot() {
                   style={{
                     height: "100%",
                     width: `${Math.max(loadProgress, 3)}%`,
-                    background: "#6366f1",
+                    background: "var(--accent)",
                     transition: "width 300ms ease",
                   }}
                 />
@@ -512,7 +512,7 @@ export default function ChatBot() {
               {messages.map((msg, i) =>
                 msg.role === "user" ? (
                   <div key={i} className="flex justify-end">
-                    <div className="max-w-[82%] px-3 py-2 rounded-2xl rounded-br-sm text-sm sm:text-[15px] leading-relaxed bg-[#6366f1] text-white">
+                    <div className="max-w-[82%] px-3 py-2 rounded-2xl rounded-br-sm text-sm sm:text-[15px] leading-relaxed bg-(--accent) text-white">
                       {msg.content}
                     </div>
                   </div>
@@ -543,7 +543,7 @@ export default function ChatBot() {
                     <button
                       key={s}
                       onClick={() => send(s)}
-                      className="text-left text-xs sm:text-sm px-3 py-1.5 rounded-full border border-[#6366f1]/30 bg-[#6366f1]/08 text-[#94a3b8] hover:border-[#6366f1]/60 hover:text-[#e2e8f0] transition-all duration-200"
+                      className="text-left text-xs sm:text-sm px-3 py-1.5 rounded-full border border-(--accent)/30 bg-(--accent)/8 text-(--text-2) hover:border-(--accent)/60 hover:text-(--text-1) transition-all duration-200"
                     >
                       {s}
                     </button>
@@ -587,7 +587,7 @@ export default function ChatBot() {
                 <button
                   type="submit"
                   disabled={!input.trim() || thinking}
-                  className="w-10 h-10 rounded-full bg-[#6366f1] flex items-center justify-center text-white hover:bg-[#5558e8] transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
+                  className="w-10 h-10 rounded-full bg-(--accent) flex items-center justify-center text-white hover:bg-(--accent-h) transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
                 >
                   <Send size={15} />
                 </button>
