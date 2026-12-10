@@ -34,8 +34,10 @@ def passwort() -> str:
     return pw
 
 
+# Erst das Passwort, dann verbinden: Der Server schliesst nach 60 s ohne Login.
+pw = passwort()
 ftp = ftplib.FTP_TLS(host, timeout=120)
-ftp.login(user, passwort())
+ftp.login(user, pw)
 ftp.prot_p()
 try:
     ftp.cwd(remote)
