@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Help from "@/components/Help";
 import About from "@/components/About";
+import Business from "@/components/Business";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -57,6 +58,7 @@ export default function Home() {
         <Help />
         <Projects />
         <About />
+        <Business />
         <Contact />
       </main>
       <Footer />

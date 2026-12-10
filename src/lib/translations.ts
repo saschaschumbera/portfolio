@@ -91,6 +91,18 @@ export const t = {
         { period: "2016 – 2021", role: "Kreditentscheidung & komm. Gruppenleitung", company: "RCI Banque" },
       ],
     },
+    business: {
+      tag: "Nebenbei selbstständig",
+      heading: "Glanzstück Media",
+      lead: "Produktvideos, die man sofort versteht.",
+      text: "Mit Glanzstück Media mache ich kurze Produkt- und Erklärvideos für Software, Apps und Dienstleister: eine kleine Geschichte, die echte Oberfläche, animierte Schrift und gutes Sounddesign – für Website, Pitch und Social Media. Szenen mit Personen erzeuge ich teils mit KI.",
+      clientLabel: "Kundenprojekt",
+      clients: [
+        { name: "bleib24", text: "Produktvideo für die digitale Stempelkarte in Apple und Google Wallet" },
+        { name: "Haircash NX", text: "Story-Video für die Kassen- und Salonsoftware für Friseure" },
+      ],
+      cta: "Zu Glanzstück Media",
+    },
     contact: {
       tag: "Kontakt",
       heading: "Lassen Sie uns sprechen",
@@ -209,6 +221,18 @@ export const t = {
         { period: "2022", role: "Application Developer — Full Stack", company: "Adelta Finanz AG" },
         { period: "2016 – 2021", role: "Credit Decisions & Acting Team Lead", company: "RCI Banque" },
       ],
+    },
+    business: {
+      tag: "Self-employed on the side",
+      heading: "Glanzstück Media",
+      lead: "Product videos people get at first sight.",
+      text: "With Glanzstück Media I create short product and explainer videos for software, apps and service providers: a small story, the real interface, animated type and good sound design – for websites, pitches and social media. Scenes with people are partly generated with AI.",
+      clientLabel: "Client project",
+      clients: [
+        { name: "bleib24", text: "Product video for the digital stamp card in Apple and Google Wallet" },
+        { name: "Haircash NX", text: "Story video for the point-of-sale and salon software for hairdressers" },
+      ],
+      cta: "Visit Glanzstück Media",
     },
     contact: {
       tag: "Contact",
