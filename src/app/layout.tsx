@@ -2,11 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
-import UserActionLogger from "@/components/UserActionLogger";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { Analytics } from "@vercel/analytics/next";
-
-const enableActionLogger = process.env.NEXT_PUBLIC_ENABLE_ACTION_LOGGER === "1";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +23,7 @@ const siteDescription =
   "AI-orientierter Softwareentwickler mit Schwerpunkt auf KI-gestützten Anwendungen und Automatisierungslösungen. Erfahrung in Finance, Banking und End-to-End AI-Produktentwicklung.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sascha-schumbera.dev"),
+  metadataBase: new URL("https://sascha-schumbera.de"),
   title: {
     default: "Sascha Schumbera — AI Developer",
     template: "%s | Sascha Schumbera",
@@ -45,11 +41,11 @@ export const metadata: Metadata = {
     "Python",
     "Finance",
   ],
-  authors: [{ name: "Sascha Schumbera", url: "https://sascha-schumbera.dev" }],
+  authors: [{ name: "Sascha Schumbera", url: "https://sascha-schumbera.de" }],
   creator: "Sascha Schumbera",
   openGraph: {
     type: "website",
-    url: "https://sascha-schumbera.dev",
+    url: "https://sascha-schumbera.de",
     siteName: "Sascha Schumbera — AI Developer",
     title: "Sascha Schumbera — AI Developer",
     description: siteDescription,
@@ -81,9 +77,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <LanguageProvider>
-            {enableActionLogger ? <UserActionLogger /> : null}
             {children}
-            <Analytics />
           </LanguageProvider>
         </ThemeProvider>
       </body>

@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://sascha-schumbera.dev";
+  const base = "https://sascha-schumbera.de";
   return [
     {
       url: base,

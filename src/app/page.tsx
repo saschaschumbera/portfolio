@@ -15,8 +15,8 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Sascha Schumbera",
-  url: "https://sascha-schumbera.dev",
-  image: "https://sascha-schumbera.dev/profile.jpg",
+  url: "https://sascha-schumbera.de",
+  image: "https://sascha-schumbera.de/profile.jpg",
   jobTitle: "AI-orientierter Softwareentwickler",
   description:
     "AI-orientierter Softwareentwickler mit über 10 Jahren Finance- und Banking-Erfahrung. Schwerpunkt: KI-gestützte Dokumentenanalyse, OCR-Workflows und Multi-Agent-Systeme.",
