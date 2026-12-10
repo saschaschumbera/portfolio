@@ -91,7 +91,7 @@ export const RULES: Rule[] = [
   },
   {
     keywords: ["erfahrung", "werdegang", "beruf", "laufbahn", "karriere"],
-    answer: "Saschas Karriere: Sachbearbeiter bei RCI Banque (2016–2021, zuletzt Gruppenleiter) → Full-Stack-Developer bei Adelta Finanz → Retail Underwriter bei De Lage Landen → Referent Kreditrisikosteuerung bei Bank11 (heute). Parallel: B.Sc. Angewandte KI an der IU (seit 2025).",
+    answer: "Saschas Karriere: Sachbearbeiter bei RCI Banque (2016–2021, zuletzt Gruppenleiter) → Full-Stack-Developer bei Adelta Finanz → Retail Underwriter bei De Lage Landen → Referent Kreditrisikosteuerung bei Bank11 (heute). Parallel: B.Sc. Angewandte KI an der IU (seit 2025) und seit November 2026 nebenberuflich Gründer von Glanzstück Media (Videoproduktion & 3D).",
   },
   {
     keywords: ["wie lange", "jahre", "berufsjahre", "erfahrung hat"],
@@ -291,7 +291,7 @@ export const RULES_EN: Rule[] = [
   { keywords: ["language", "english", "german"], answer: "Sascha speaks German as his native language and English at a business-fluent level." },
   { keywords: ["current", "currently", "now", "today", "right now"], answer: "Sascha currently works as a specialist (IT specialist) in credit risk management at Bank11 (since September 2023) and studies B.Sc. Applied Artificial Intelligence at IU International University in parallel." },
   { keywords: ["bank11"], answer: "At Bank11, Sascha has been building automation solutions with SQL and SCHUFA-DSS since 09/2023, designing low-code decision systems, creating Power BI dashboards for credit risk reporting and fraud detection, and training colleagues on AI tools." },
-  { keywords: ["experience", "career", "background", "history"], answer: "Sascha's career: specialist at RCI Banque (2016–2021, acting team lead) → Full-Stack developer at Adelta Finanz → Retail Underwriter at De Lage Landen → Credit Risk Specialist at Bank11 (present). Studying B.Sc. Applied AI at IU since 2025." },
+  { keywords: ["experience", "career", "background", "history"], answer: "Sascha's career: specialist at RCI Banque (2016–2021, acting team lead) → Full-Stack developer at Adelta Finanz → Retail Underwriter at De Lage Landen → Credit Risk Specialist at Bank11 (present). Studying B.Sc. Applied AI at IU since 2025, and since November 2026 part-time founder of Glanzstück Media (video production & 3D)." },
   { keywords: ["years", "how long", "experience"], answer: "Sascha has over 10 years of professional experience, with a strong focus on finance and banking." },
   { keywords: ["degree", "bachelor", "university", "studies", "iu"], answer: "Sascha has been studying B.Sc. Applied Artificial Intelligence at IU International University since November 2025 (planned: 11/2025 – 10/2029)." },
   { keywords: ["project", "built", "developed", "created", "work", "portfolio", "projects"], answer: "Sascha has built several AI and software projects — the highlights are DocInspect (checking payslips for manipulation in credit applications), Papierkram-Orakel (local RAG system with mandatory citations, 20/20 in its eval, open source) and TikTok Autopilot (autonomous AI pipeline in daily production) — all three with a case study.  Feel free to ask about a specific one!" },

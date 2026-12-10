@@ -84,6 +84,7 @@ export const t = {
       stack: "Python · SQL · TypeScript · FastAPI · Next.js · LLM-APIs (Claude, Gemini) · RAG · Agentic AI · Ollama · Playwright · OCR · Power BI · SAS",
       timelineLabel: "Werdegang",
       timeline: [
+        { period: "seit 11/2026", role: "Gründer · Videoproduktion & 3D (nebenberuflich)", company: "Glanzstück Media" },
         { period: "seit 09/2023", role: "Referent Kreditrisikosteuerung", company: "Bank11" },
         { period: "11/2025 – 10/2029", role: "B.Sc. Angewandte KI (laufend)", company: "IU Internationale Hochschule" },
         { period: "2022 – 2023", role: "Retail Underwriter", company: "De Lage Landen Leasing" },
@@ -215,6 +216,7 @@ export const t = {
       stack: "Python · SQL · TypeScript · FastAPI · Next.js · LLM APIs (Claude, Gemini) · RAG · Agentic AI · Ollama · Playwright · OCR · Power BI · SAS",
       timelineLabel: "Experience",
       timeline: [
+        { period: "since 11/2026", role: "Founder · Video Production & 3D (part-time)", company: "Glanzstück Media" },
         { period: "since 09/2023", role: "Credit Risk Management Specialist", company: "Bank11" },
         { period: "11/2025 – 10/2029", role: "B.Sc. Applied AI (ongoing)", company: "IU International University" },
         { period: "2022 – 2023", role: "Retail Underwriter", company: "De Lage Landen Leasing" },
