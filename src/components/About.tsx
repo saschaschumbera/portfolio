@@ -52,7 +52,7 @@ export default function About() {
                     <span aria-hidden="true" className="absolute left-[5px] top-3 bottom-0 w-px" style={{ background: "var(--border)" }} />
                   )}
                   <span aria-hidden="true" className="absolute left-0 top-1.5 w-[11px] h-[11px] rounded-full"
-                        style={{ background: i === 0 ? "var(--accent)" : "var(--bg-card)", border: "2px solid var(--accent)" }} />
+                        style={{ background: /^(seit|since)\b/i.test(item.period) ? "var(--accent)" : "var(--bg-card)", border: "2px solid var(--accent)" }} />
                   <p className="text-xs mb-0.5" style={{ color: "var(--text-3)" }}>{item.period}</p>
                   <p className="text-[15px] font-medium" style={{ color: "var(--text-1)" }}>{item.role}</p>
                   <p className="text-sm" style={{ color: "var(--text-2)" }}>{item.company}</p>
