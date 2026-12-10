@@ -2,19 +2,19 @@
 
 Personal portfolio website built with Next.js, showcasing projects, skills, and experience.
 
-**Live:** [sascha-schumbera.dev](https://sascha-schumbera.dev) 
+**Live:** [sascha-schumbera.de](https://sascha-schumbera.de) 
 
 ## Tech Stack
 
 - **Framework:** Next.js 16 (Turbopack)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
-- **Deployment:** Vercel
+- **Deployment:** statischer Export (`next build` → `out/`), Hosting bei All-Inkl
 
 ## Features
 
 - Project showcase with interactive demo videos and real production outputs
-- In-depth case study: [TikTok Autopilot](https://sascha-schumbera.dev/case-studies/tiktok-autopilot) (architecture, deep dives, engineering details)
+- In-depth case study: [TikTok Autopilot](https://sascha-schumbera.de/case-studies/tiktok-autopilot) (architecture, deep dives, engineering details)
 - Chatbot for visitor questions (keyword matching + semantic search, fully client-side)
 - Bilingual (DE/EN), dark/light mode
 - Responsive design

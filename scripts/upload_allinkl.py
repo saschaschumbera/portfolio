@@ -14,6 +14,9 @@ user = sys.argv[1] if len(sys.argv) > 1 else "w0226f01"
 host = sys.argv[2] if len(sys.argv) > 2 else "w0226f01.kasserver.com"
 local = Path(__file__).resolve().parent.parent / "out"
 remote = "/" + DOMAIN
+# Nie veroeffentlichen: Der Lebenslauf liegt absichtlich nur lokal (gitignored, siehe AGENTS.md)
+# und geht nur auf Anfrage per Mail raus. Liegt er auf dem Server, wird er dort geloescht.
+NICHT_HOCHLADEN = {"cv-sascha-schumbera.pdf"}
 
 if not (local / "index.html").exists():
     sys.exit("out/index.html fehlt, zuerst npm run build ausfuehren.")
@@ -42,6 +45,12 @@ except ftplib.error_perm:
     ftp.quit()
     sys.exit(1)
 ftp.voidcmd("TYPE I")
+for name in NICHT_HOCHLADEN:
+    try:
+        ftp.delete(name)
+        print("  auf dem Server geloescht:", name)
+    except ftplib.error_perm:
+        pass  # nicht vorhanden
 
 dirs = sorted({p.parent.relative_to(local).as_posix() for p in local.rglob("*") if p.is_file()} - {"."})
 for d in dirs:
@@ -52,7 +61,7 @@ for d in dirs:
         except ftplib.error_perm:
             pass  # schon da
 
-dateien = [p for p in local.rglob("*") if p.is_file()]
+dateien = [p for p in local.rglob("*") if p.is_file() and p.relative_to(local).as_posix() not in NICHT_HOCHLADEN]
 for n, p in enumerate(dateien, 1):
     ziel = p.relative_to(local).as_posix()
     print(f"  [{n}/{len(dateien)}] {ziel}", flush=True)
