@@ -43,7 +43,7 @@ export default function DatenschutzContent() {
                 <br />
                 41352 Korschenbroich
                 <br />
-                E-Mail: sascha.schumbera@mail.de
+                E-Mail: kontakt@sascha-schumbera.de
               </p>
             </div>
 
@@ -53,8 +53,8 @@ export default function DatenschutzContent() {
               </h2>
               <p>
                 {isDE
-                  ? "Diese Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA gehostet. Vercel verarbeitet dabei Verbindungs- und Auslieferungsdaten als Auftragsverarbeiter. Rechtsgrundlage für den Betrieb der Website ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und effizienter Betrieb)."
-                  : "This website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. Vercel processes connection and delivery data as a processor. The legal basis for operating the website is Art. 6(1)(f) GDPR (secure and efficient operation)."}
+                  ? "Diese Website wird bei ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, Deutschland gehostet. All-Inkl verarbeitet dabei Verbindungs- und Auslieferungsdaten als Auftragsverarbeiter auf Servern in Deutschland. Rechtsgrundlage für den Betrieb der Website ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und effizienter Betrieb)."
+                  : "This website is hosted by ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany. All-Inkl processes connection and delivery data as a processor on servers in Germany. The legal basis for operating the website is Art. 6(1)(f) GDPR (secure and efficient operation)."}
               </p>
             </div>
 
@@ -71,29 +71,7 @@ export default function DatenschutzContent() {
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                4. Vercel Analytics
-              </h2>
-              <p>
-                {isDE
-                  ? "Diese Website nutzt Vercel Analytics zur statistischen Auswertung der Nutzung. Anbieter ist Vercel Inc., USA. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Reichweitenanalyse und Optimierung)."
-                  : "This website uses Vercel Analytics for statistical usage analysis. The provider is Vercel Inc., USA. Processing is based on Art. 6(1)(f) GDPR (reach analysis and optimization)."}
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "5. Optionale Nutzungsprotokollierung" : "5. Optional Usage Logging"}
-              </h2>
-              <p>
-                {isDE
-                  ? "Wenn die interne Ereignisprotokollierung aktiviert ist, werden Interaktionen auf der Seite (z. B. Seitenaufrufe, Klicks, Formular-Events, technische Metadaten) serverseitig protokolliert. Die Verarbeitung dient der Fehlersuche, Sicherheitsüberwachung und technischen Verbesserung (Art. 6 Abs. 1 lit. f DSGVO). Inhalte sensibler Eingaben werden nicht im Klartext gespeichert."
-                  : "If internal event logging is enabled, interactions on the site (e.g., page views, clicks, form events, technical metadata) are logged server-side. Processing is used for troubleshooting, security monitoring, and technical improvement (Art. 6(1)(f) GDPR). Sensitive input content is not stored in plain text."}
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "6. Kontaktaufnahme" : "6. Contact"}
+                {isDE ? "4. Kontaktaufnahme" : "4. Contact"}
               </h2>
               <p>
                 {isDE
@@ -104,40 +82,40 @@ export default function DatenschutzContent() {
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "7. Empfänger" : "7. Recipients"}
+                {isDE ? "5. Empfänger" : "5. Recipients"}
               </h2>
               <p>
                 {isDE
-                  ? "Empfänger personenbezogener Daten können technische Dienstleister sein, insbesondere Hosting- und Analyseanbieter (z. B. Vercel). Eine Weitergabe erfolgt nur, soweit dies für den Betrieb, die Sicherheit und die Auswertung der Website erforderlich ist."
-                  : "Recipients of personal data may include technical service providers, especially hosting and analytics providers (e.g., Vercel). Data is only shared to the extent necessary for operation, security, and analysis of the website."}
+                  ? "Empfänger personenbezogener Daten ist der Hosting-Anbieter (All-Inkl, siehe Abschnitt 2). Eine Weitergabe erfolgt nur, soweit dies für den Betrieb und die Sicherheit der Website erforderlich ist."
+                  : "The recipient of personal data is the hosting provider (All-Inkl, see section 2). Data is only shared to the extent necessary for operation and security of the website."}
               </p>
             </div>
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "8. Drittlandtransfer" : "8. Third-Country Transfer"}
+                {isDE ? "6. Drittlandtransfer" : "6. Third-Country Transfer"}
               </h2>
               <p>
                 {isDE
-                  ? "Bei der Nutzung von Vercel kann eine Datenverarbeitung in Drittländern, insbesondere den USA, nicht ausgeschlossen werden. Die Übermittlung erfolgt auf Grundlage geeigneter Garantien gemäß Art. 44 ff. DSGVO (z. B. Standardvertragsklauseln und/oder EU-U.S. Data Privacy Framework, soweit anwendbar)."
-                  : "When using Vercel, data processing in third countries, especially the USA, cannot be excluded. Transfers are based on appropriate safeguards pursuant to Art. 44 et seq. GDPR (e.g., Standard Contractual Clauses and/or the EU-U.S. Data Privacy Framework, where applicable)."}
+                  ? "Eine Übermittlung personenbezogener Daten in Drittländer findet nicht statt. Die Website lädt keine Inhalte von fremden Servern; auch Schriftarten und das KI-Modell des Chat-Assistenten werden von diesem Server ausgeliefert, und der Chat-Assistent läuft vollständig in deinem Browser."
+                  : "Personal data is not transferred to third countries. The website does not load content from external servers; fonts and the chat assistant's AI model are served from this server, and the chat assistant runs entirely in your browser."}
               </p>
             </div>
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "9. Speicherdauer" : "9. Storage Period"}
+                {isDE ? "7. Speicherdauer" : "7. Storage Period"}
               </h2>
               <p>
                 {isDE
-                  ? "Personenbezogene Daten werden nur so lange gespeichert, wie es für die jeweiligen Zwecke erforderlich ist. Kontaktdaten werden nach abschließender Bearbeitung gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. Technische Log- und Ereignisdaten werden regelmäßig bereinigt, sobald sie für Sicherheits- und Analysezwecke nicht mehr benötigt werden."
-                  : "Personal data is stored only as long as necessary for the respective purposes. Contact data is deleted after final handling unless statutory retention obligations apply. Technical log and event data is regularly cleared once no longer required for security and analytics purposes."}
+                  ? "Personenbezogene Daten werden nur so lange gespeichert, wie es für die jeweiligen Zwecke erforderlich ist. Kontaktdaten werden nach abschließender Bearbeitung gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. Technische Logdaten werden regelmäßig bereinigt, sobald sie für Sicherheitszwecke nicht mehr benötigt werden."
+                  : "Personal data is stored only as long as necessary for the respective purposes. Contact data is deleted after final handling unless statutory retention obligations apply. Technical log data is regularly cleared once no longer required for security purposes."}
               </p>
             </div>
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "10. Rechte betroffener Personen" : "10. Data Subject Rights"}
+                {isDE ? "8. Rechte betroffener Personen" : "8. Data Subject Rights"}
               </h2>
               <p>
                 {isDE
@@ -148,7 +126,7 @@ export default function DatenschutzContent() {
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "11. Widerspruchsrecht (Art. 21 DSGVO)" : "11. Right to Object (Art. 21 GDPR)"}
+                {isDE ? "9. Widerspruchsrecht (Art. 21 DSGVO)" : "9. Right to Object (Art. 21 GDPR)"}
               </h2>
               <p>
                 {isDE
@@ -159,7 +137,7 @@ export default function DatenschutzContent() {
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "12. Zuständige Aufsichtsbehörde" : "12. Supervisory Authority"}
+                {isDE ? "10. Zuständige Aufsichtsbehörde" : "10. Supervisory Authority"}
               </h2>
               <p>
                 {isDE
@@ -170,9 +148,9 @@ export default function DatenschutzContent() {
 
             <div>
               <h2 className="font-semibold mb-2" style={{ color: "var(--text-1)" }}>
-                {isDE ? "13. Stand" : "13. Version"}
+                {isDE ? "11. Stand" : "11. Version"}
               </h2>
-              <p>{isDE ? "Stand: April 2026" : "Version: April 2026"}</p>
+              <p>{isDE ? "Stand: Dezember 2026" : "Version: December 2026"}</p>
             </div>
           </div>
         </section>

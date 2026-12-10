@@ -24,7 +24,7 @@ const MailIcon = () => <Mail size={16} />;
 const socials = [
   { icon: GithubIcon, href: "https://github.com/saschaschumbera", label: "GitHub" },
   { icon: LinkedinIcon, href: "https://www.linkedin.com/in/sascha-schumbera/", label: "LinkedIn" },
-  { icon: MailIcon, href: "mailto:sascha.schumbera@mail.de", label: "E-Mail" },
+  { icon: MailIcon, href: "mailto:kontakt@sascha-schumbera.de", label: "E-Mail" },
 ];
 
 export default function Hero() {
@@ -74,7 +74,7 @@ export default function Hero() {
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
-            href={`mailto:sascha.schumbera@mail.de?subject=${encodeURIComponent(tx.cvSubject)}`}
+            href={`mailto:kontakt@sascha-schumbera.de?subject=${encodeURIComponent(tx.cvSubject)}`}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-opacity hover:opacity-85"
             style={{ background: "var(--text-1)", color: "var(--bg-base)" }}
           >

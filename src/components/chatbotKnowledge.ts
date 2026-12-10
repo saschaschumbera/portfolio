@@ -23,15 +23,15 @@ export const RULES: Rule[] = [
   },
   {
     keywords: ["kontakt", "kontaktieren", "kontaktiere", "kontaktaufnahme", "contact", "email", "mail", "erreichen", "schreiben"],
-    answer: "Sascha ist per E-Mail erreichbar: sascha.schumbera@mail.de — oder über den Kontakt-Bereich auf dieser Seite. Er freut sich über jede Nachricht.",
+    answer: "Sascha ist per E-Mail erreichbar: kontakt@sascha-schumbera.de — oder über den Kontakt-Bereich auf dieser Seite. Er freut sich über jede Nachricht.",
   },
   {
     keywords: ["telefon", "handy", "nummer", "phone", "anrufen", "tel"],
-    answer: "Saschas Telefonnummer ist nicht öffentlich, aber er ist sehr gut per E-Mail erreichbar: sascha.schumbera@mail.de",
+    answer: "Saschas Telefonnummer ist nicht öffentlich, aber er ist sehr gut per E-Mail erreichbar: kontakt@sascha-schumbera.de",
   },
   {
     keywords: ["freelance", "hire", "einstellen", "anfrage", "kooperation", "zusammenarbeit"],
-    answer: "Bei Anfragen zu Zusammenarbeit und Projekten erreichst du Sascha am besten direkt per E-Mail: sascha.schumbera@mail.de",
+    answer: "Bei Anfragen zu Zusammenarbeit und Projekten erreichst du Sascha am besten direkt per E-Mail: kontakt@sascha-schumbera.de",
   },
   {
     keywords: ["wer bist", "wer ist", "über sascha", "about", "vorstellung", "stell dich vor", "profil"],
@@ -235,7 +235,7 @@ export const RULES: Rule[] = [
   },
   {
     keywords: ["danke", "thanks", "thx", "super", "cool", "toll", "klasse", "perfekt", "top", "nice", "gut gemacht"],
-    answer: "Gerne! Wenn du noch weitere Fragen hast, bin ich hier. Sascha freut sich natürlich auch über eine direkte Nachricht: sascha.schumbera@mail.de",
+    answer: "Gerne! Wenn du noch weitere Fragen hast, bin ich hier. Sascha freut sich natürlich auch über eine direkte Nachricht: kontakt@sascha-schumbera.de",
   },
   {
     keywords: ["tschüss", "bye", "ciao", "auf wiedersehen", "bis dann"],
@@ -243,11 +243,11 @@ export const RULES: Rule[] = [
   },
   {
     keywords: ["lebenslauf", "cv", "resume", "herunterladen", "download"],
-    answer: "Für Saschas Lebenslauf wende dich am besten direkt per E-Mail an ihn: sascha.schumbera@mail.de — er schickt ihn dir gerne zu.",
+    answer: "Für Saschas Lebenslauf wende dich am besten direkt per E-Mail an ihn: kontakt@sascha-schumbera.de — er schickt ihn dir gerne zu.",
   },
   {
     keywords: ["verfügbar", "offen", "jobsuche", "stelle", "position", "anstellung", "wechsel", "opportunity"],
-    answer: "Für konkrete Anfragen zu Projekten oder Positionen erreichst du Sascha direkt per E-Mail: sascha.schumbera@mail.de — er freut sich über interessante Möglichkeiten.",
+    answer: "Für konkrete Anfragen zu Projekten oder Positionen erreichst du Sascha direkt per E-Mail: kontakt@sascha-schumbera.de — er freut sich über interessante Möglichkeiten.",
   },
   {
     keywords: ["was kannst du", "was weißt du", "was kann ich fragen", "hilfe", "help", "themen"],
@@ -256,10 +256,10 @@ export const RULES: Rule[] = [
 ];
 
 export const FALLBACK =
-  "Das weiß ich leider nicht genau. Am besten fragst du Sascha direkt — er ist per E-Mail erreichbar: sascha.schumbera@mail.de";
+  "Das weiß ich leider nicht genau. Am besten fragst du Sascha direkt — er ist per E-Mail erreichbar: kontakt@sascha-schumbera.de";
 
 export const FALLBACK_EN =
-  "I'm not sure about that. Best to ask Sascha directly — he's reachable by email: sascha.schumbera@mail.de";
+  "I'm not sure about that. Best to ask Sascha directly — he's reachable by email: kontakt@sascha-schumbera.de";
 
 export const SUGGESTIONS = [
   "Was macht Sascha besonders?",
@@ -277,9 +277,9 @@ export const SUGGESTIONS_EN = [
 
 export const RULES_EN: Rule[] = [
   { keywords: ["hello", "hi", "hey", "good morning", "good evening"], answer: "Hi! Great to have you here. I'm happy to answer questions about Sascha — his background, projects, skills or how to contact him." },
-  { keywords: ["contact", "email", "mail", "reach", "write"], answer: "Sascha is reachable by email: sascha.schumbera@mail.de — or via the contact section on this page." },
-  { keywords: ["phone", "mobile", "number", "call"], answer: "Sascha's phone number is not public, but he's very responsive by email: sascha.schumbera@mail.de" },
-  { keywords: ["freelance", "hire", "cooperation", "collaboration", "work together"], answer: "For collaboration and project enquiries, reach Sascha directly by email: sascha.schumbera@mail.de" },
+  { keywords: ["contact", "email", "mail", "reach", "write"], answer: "Sascha is reachable by email: kontakt@sascha-schumbera.de — or via the contact section on this page." },
+  { keywords: ["phone", "mobile", "number", "call"], answer: "Sascha's phone number is not public, but he's very responsive by email: kontakt@sascha-schumbera.de" },
+  { keywords: ["freelance", "hire", "cooperation", "collaboration", "work together"], answer: "For collaboration and project enquiries, reach Sascha directly by email: kontakt@sascha-schumbera.de" },
   { keywords: ["who is", "about sascha", "about him", "introduction", "profile"], answer: "Sascha Schumbera is an AI-oriented software developer from NRW, Germany. He combines over 10 years of finance and banking experience with modern AI development, building end-to-end AI products — from document analysis to multi-agent systems." },
   { keywords: ["location", "where", "lives", "based", "germany", "nrw"], answer: "Sascha lives and works in NRW, Germany." },
   { keywords: ["stand out", "unique", "different", "special", "why sascha", "strength", "makes him"], answer: "Sascha combines over 10 years of finance and banking experience with AI-oriented software development — including credit decisions up to €250,000, risk model application, and banking automation. That domain expertise is his biggest differentiator as an AI developer." },
@@ -307,9 +307,9 @@ export const RULES_EN: Rule[] = [
   { keywords: ["ai", "artificial intelligence", "machine learning", "llm", "agentic"], answer: "Sascha's AI focus: Agentic AI, production-ready LLM applications, multi-agent systems and AI-first development. He uses Claude Code, LangGraph, local LLMs and prompt engineering — and has independently built AI products that solve real business problems." },
   { keywords: ["github", "repository", "repo", "code", "open source"], answer: "You can find Sascha's GitHub profile directly on this page — in the hero section or the contact section." },
   { keywords: ["linkedin", "network", "social media", "connect"], answer: "Sascha's LinkedIn profile is linked on this page — in the hero section and contact section. You can connect with him there directly." },
-  { keywords: ["thank", "thanks", "great", "awesome", "perfect", "cool"], answer: "You're welcome! If you have more questions, I'm here. Sascha also looks forward to a direct message: sascha.schumbera@mail.de" },
+  { keywords: ["thank", "thanks", "great", "awesome", "perfect", "cool"], answer: "You're welcome! If you have more questions, I'm here. Sascha also looks forward to a direct message: kontakt@sascha-schumbera.de" },
   { keywords: ["bye", "goodbye", "see you", "ciao"], answer: "Goodbye! If you have more questions — I'm always here. And Sascha appreciates your interest!" },
-  { keywords: ["available", "open to", "job", "position", "opportunity"], answer: "For specific project or position enquiries, reach Sascha directly by email: sascha.schumbera@mail.de — he welcomes interesting opportunities." },
+  { keywords: ["available", "open to", "job", "position", "opportunity"], answer: "For specific project or position enquiries, reach Sascha directly by email: kontakt@sascha-schumbera.de — he welcomes interesting opportunities." },
 ];
 
 function matchRules(rules: Rule[], input: string, fallback: string): string {

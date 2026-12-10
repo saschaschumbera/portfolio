@@ -46,7 +46,7 @@ export default function ImpressumContent() {
             <div>
               <h2 className="font-semibold mb-2">{isDE ? "Kontakt" : "Contact"}</h2>
               <p style={{ color: "var(--text-2)" }}>
-                E-Mail: sascha.schumbera@mail.de
+                E-Mail: kontakt@sascha-schumbera.de
               </p>
             </div>
 

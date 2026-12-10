@@ -41,12 +41,12 @@ export default function Contact() {
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-8">
           <a
-            href="mailto:sascha.schumbera@mail.de"
+            href="mailto:kontakt@sascha-schumbera.de"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-opacity hover:opacity-85"
             style={{ background: "var(--text-1)", color: "var(--bg-base)" }}
           >
             <Mail size={15} />
-            sascha.schumbera [at] mail.de
+            kontakt [at] sascha-schumbera.de
           </a>
           {links.map(({ href, label }) => (
             <a
