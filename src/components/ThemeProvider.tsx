@@ -5,8 +5,11 @@ import { MotionConfig } from "framer-motion";
 
 type Theme = "dark" | "light";
 
+// Seit Dezember 2026 hell als Standard; eigener Schluessel, damit alte "dark"-Eintraege nicht greifen.
+const KEY = "farbschema";
+
 const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
-  theme: "dark",
+  theme: "light",
   toggle: () => {},
 });
 
@@ -16,15 +19,14 @@ export function useTheme() {
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "dark";
-    const stored = localStorage.getItem("theme") as Theme | null;
-    return stored === "light" ? "light" : "dark";
+    if (typeof window === "undefined") return "light";
+    return localStorage.getItem(KEY) === "dark" ? "dark" : "light";
   });
 
   // Apply theme class + persist whenever theme changes
   useEffect(() => {
-    document.documentElement.classList.toggle("light", theme === "light");
-    localStorage.setItem("theme", theme);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    localStorage.setItem(KEY, theme);
   }, [theme]);
 
   function toggle() {

@@ -11,7 +11,6 @@ import DemoVideo from "./DemoVideo";
 type FeaturedMeta = {
   caseStudyUrl: string;
   github: string | null;
-  tags: string[];
   demo?: { src: Record<"de" | "en", string>; poster: Record<"de" | "en", string> };
   externalLinks?: { label: string; url: string }[];
 };
@@ -21,7 +20,6 @@ const featuredMeta: FeaturedMeta[] = [
   {
     caseStudyUrl: "/case-studies/docinspect",
     github: null,
-    tags: ["Python", "PyMuPDF", "Codex CLI", "Pydantic", "Tesseract OCR", "FastAPI"],
     demo: {
       src: { de: "/projects/docinspect-demo-de.mp4", en: "/projects/docinspect-demo-en.mp4" },
       poster: { de: "/projects/docinspect-demo-de.jpg", en: "/projects/docinspect-demo-en.jpg" },
@@ -30,7 +28,6 @@ const featuredMeta: FeaturedMeta[] = [
   {
     caseStudyUrl: "/case-studies/papierkram-orakel",
     github: "https://github.com/saschaschumbera/papierkram-orakel",
-    tags: ["Python", "RAG", "Hybrid Search", "SQLite", "Sentence-Transformers", "OCR"],
     demo: {
       src: { de: "/projects/papierkram-demo-de.mp4", en: "/projects/papierkram-demo-en.mp4" },
       poster: { de: "/projects/papierkram-demo-de.jpg", en: "/projects/papierkram-demo-en.jpg" },
@@ -39,7 +36,6 @@ const featuredMeta: FeaturedMeta[] = [
   {
     caseStudyUrl: "/case-studies/tiktok-autopilot",
     github: null,
-    tags: ["Python", "Gemini", "Whisper", "Playwright", "FFmpeg", "ETL"],
     demo: {
       src: { de: "/projects/tiktok-demo-de.mp4", en: "/projects/tiktok-demo-en.mp4" },
       poster: { de: "/projects/tiktok-demo-de.jpg", en: "/projects/tiktok-demo-en.jpg" },
@@ -74,95 +70,79 @@ export default function Projects() {
   const tx = t[lang].projects;
 
   return (
-    <section id="projects" className="pb-24">
-      <div className="max-w-6xl mx-auto px-6">
-        <FadeIn className="pt-10 mb-16">
-          <div style={{ borderTop: "1px solid var(--border)" }} className="pt-10">
-            <p className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: "var(--text-3)" }}>
-              {tx.tag}
-            </p>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-3" style={{ color: "var(--text-1)" }}>
-              {tx.heading}
-            </h2>
-            <p className="text-base max-w-xl" style={{ color: "var(--text-3)" }}>
-              {tx.subheading}
-            </p>
-          </div>
+    <section id="projects" className="px-6 py-20 md:py-28">
+      <div className="max-w-6xl mx-auto">
+        <FadeIn className="mb-12 md:mb-16 max-w-2xl">
+          <p className="text-sm font-semibold mb-3" style={{ color: "var(--accent)" }}>{tx.tag}</p>
+          <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight mb-4" style={{ color: "var(--text-1)" }}>
+            {tx.heading}
+          </h2>
+          <p className="text-base md:text-lg leading-relaxed" style={{ color: "var(--text-2)" }}>{tx.subheading}</p>
         </FadeIn>
-      </div>
 
-      {/* Showcases: jedes Projekt ein eigenes, seitenbreites Band (Haarlinie + abwechselnder Grundton) */}
-      <div style={{ borderBottom: "1px solid var(--border)" }}>
-        {tx.featured.map((item, i) => {
-          const meta = featuredMeta[i];
-          return (
-            <div
-              key={item.title}
-              style={{ borderTop: "1px solid var(--border)", background: i % 2 === 1 ? "var(--bg-section)" : "var(--bg-base)" }}
-            >
-              <FadeIn className="max-w-6xl mx-auto px-6 py-16 md:py-24">
-                <div className="flex items-baseline gap-4 mb-10 md:mb-14">
-                  <span className="text-5xl md:text-7xl font-semibold tracking-tight tabular-nums leading-none" style={{ color: "var(--text-1)" }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm md:text-base font-mono" style={{ color: "var(--text-3)" }}>
-                    / {String(tx.featured.length).padStart(2, "0")}
-                  </span>
-                </div>
-                <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="space-y-8 md:space-y-10">
+          {tx.featured.map((item, i) => {
+            const meta = featuredMeta[i];
+            return (
+              <FadeIn key={item.title}>
+                <article
+                  className="rounded-[2rem] p-5 sm:p-7 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "var(--shadow)" }}
+                >
+                  {/* Video */}
+                  <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                    {meta.demo && (
+                      <div className="rounded-2xl overflow-hidden">
+                        <DemoVideo
+                          src={meta.demo.src[lang]}
+                          poster={meta.demo.poster[lang]}
+                          label={tx.watchWithSound}
+                          onWatchWithSound={() => setActiveVideo(meta.demo!.src[lang])}
+                        />
+                      </div>
+                    )}
+                    <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>{item.demoCaption}</p>
+                  </div>
+
                   {/* Text */}
-                  <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                    <p className="text-xs font-mono mb-3" style={{ color: "var(--text-3)" }}>
+                  <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                    <p className="inline-block text-xs font-semibold mb-4 px-3 py-1 rounded-full"
+                       style={{ background: "var(--sage-soft)", color: "var(--sage)" }}>
                       {item.status}
                     </p>
-                    <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-1" style={{ color: "var(--text-1)" }}>
+                    <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight mb-1" style={{ color: "var(--text-1)" }}>
                       {item.title}
                     </h3>
-                    <p className="text-sm mb-5" style={{ color: "var(--accent)" }}>{item.subtitle}</p>
-                    <p className="text-sm leading-relaxed mb-8" style={{ color: "var(--text-2)" }}>
+                    <p className="text-sm font-medium mb-4" style={{ color: "var(--accent)" }}>{item.subtitle}</p>
+                    <p className="text-[15px] leading-relaxed mb-6" style={{ color: "var(--text-2)" }}>
                       {item.description}
                     </p>
 
-                    <div className="grid grid-cols-3 gap-4 mb-8">
+                    <div className="flex flex-wrap gap-2 mb-7">
                       {item.metrics.map((m) => (
-                        <div key={m.label} className="pt-3" style={{ borderTop: "1px solid var(--border)" }}>
-                          <p className="text-xl md:text-2xl font-semibold tracking-tight mb-1 whitespace-nowrap" style={{ color: "var(--text-1)" }}>
-                            {m.value}
-                          </p>
-                          <p className="text-xs leading-snug" style={{ color: "var(--text-3)" }}>{m.label}</p>
-                        </div>
+                        <span key={m.label} className="inline-flex items-baseline gap-1.5 px-3 py-1.5 rounded-xl text-xs"
+                              style={{ background: "var(--bg-section)", color: "var(--text-2)" }}>
+                          <strong className="text-sm" style={{ color: "var(--text-1)" }}>{m.value}</strong>
+                          {m.label}
+                        </span>
                       ))}
                     </div>
-
-                    <ul className="space-y-2 mb-6">
-                      {item.highlights.map((h) => (
-                        <li key={h} className="flex gap-3 text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>
-                          <span aria-hidden="true" style={{ color: "var(--text-3)" }}>—</span>
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <p className="text-xs font-mono mb-8" style={{ color: "var(--text-3)" }}>
-                      {meta.tags.join(" · ")}
-                    </p>
 
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                       <a
                         href={meta.caseStudyUrl}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-opacity hover:opacity-85"
-                        style={{ background: "var(--text-1)", color: "var(--bg-base)" }}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors hover:bg-[var(--accent-h)]"
+                        style={{ background: "var(--accent)", color: "#fff" }}
                       >
                         {tx.readCaseStudy}
-                        <ArrowUpRight size={14} />
+                        <ArrowUpRight size={15} />
                       </a>
                       {meta.github ? (
                         <a
                           href={meta.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-current"
-                          style={{ color: "var(--text-1)" }}
+                          className="inline-flex items-center gap-1 text-sm font-medium transition-colors text-[var(--text-2)] hover:text-[var(--accent)]"
                         >
                           {tx.viewCode}
                           <ArrowUpRight size={14} />
@@ -171,31 +151,11 @@ export default function Projects() {
                         <span className="text-xs" style={{ color: "var(--text-3)" }}>{tx.repoOnRequest}</span>
                       )}
                     </div>
-                  </div>
-
-                  {/* Media */}
-                  <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""} ${meta.demo ? "order-first lg:order-none" : ""}`}>
-                    {meta.demo && (
-                      <>
-                        <DemoVideo
-                          src={meta.demo.src[lang]}
-                          poster={meta.demo.poster[lang]}
-                          label={tx.watchWithSound}
-                          onWatchWithSound={() => setActiveVideo(meta.demo!.src[lang])}
-                        />
-                        <p className="text-xs font-mono mt-3" style={{ color: "var(--text-3)" }}>{item.demoCaption}</p>
-                      </>
-                    )}
                     {meta.externalLinks && (
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3">
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 mt-4">
                         {meta.externalLinks.map((link) => (
-                          <a
-                            key={link.url}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs font-mono transition-colors text-[var(--text-3)] hover:text-[var(--text-1)]"
-                          >
+                          <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"
+                             className="text-xs transition-colors text-[var(--text-3)] hover:text-[var(--accent)]">
                             {link.label} ↗
                           </a>
                         ))}
@@ -204,9 +164,9 @@ export default function Projects() {
                   </div>
                 </article>
               </FadeIn>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
       <div>

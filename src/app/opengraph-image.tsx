@@ -17,9 +17,9 @@ export default function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0a0a0f",
+          background: "#fbf7f2",
           backgroundImage:
-            "radial-gradient(circle at 25% 35%, rgba(99,102,241,0.25), transparent 45%), radial-gradient(circle at 75% 65%, rgba(167,139,250,0.18), transparent 45%)",
+            "radial-gradient(circle at 20% 30%, rgba(200,86,45,0.14), transparent 45%), radial-gradient(circle at 80% 70%, rgba(217,154,43,0.14), transparent 45%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -30,9 +30,9 @@ export default function Image() {
             gap: 10,
             padding: "10px 28px",
             borderRadius: 999,
-            border: "1px solid rgba(99,102,241,0.4)",
-            background: "rgba(99,102,241,0.12)",
-            color: "#a5b4fc",
+            border: "1px solid rgba(95,143,114,0.35)",
+            background: "#e3efe6",
+            color: "#5f8f72",
             fontSize: 26,
             marginBottom: 44,
           }}
@@ -44,14 +44,14 @@ export default function Image() {
             display: "flex",
             fontSize: 96,
             fontWeight: 700,
-            color: "#e2e8f0",
+            color: "#2b2420",
             letterSpacing: -2,
           }}
         >
           Sascha&nbsp;
           <span
             style={{
-              backgroundImage: "linear-gradient(90deg, #6366f1, #a78bfa)",
+              backgroundImage: "linear-gradient(90deg, #c8562d, #d99a2b)",
               backgroundClip: "text",
               color: "transparent",
             }}
@@ -63,7 +63,7 @@ export default function Image() {
           style={{
             display: "flex",
             fontSize: 36,
-            color: "#94a3b8",
+            color: "#5b5049",
             marginTop: 24,
           }}
         >
@@ -73,7 +73,7 @@ export default function Image() {
           style={{
             display: "flex",
             fontSize: 26,
-            color: "#6366f1",
+            color: "#c8562d",
             marginTop: 56,
           }}
         >
