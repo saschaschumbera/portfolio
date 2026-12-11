@@ -1,11 +1,10 @@
 export const caseStudyDocinspect = {
   de: {
-    back: "Zurück zur Übersicht",
-    repoNote: "Repository privat — Einblick auf Anfrage",
+    repoNote: "Privates Repository",
     demo: {
       src: "/projects/docinspect-demo-de.mp4",
       poster: "/projects/docinspect-demo-de.jpg",
-      caption: "60-Sekunden-Demo: Live-Aufnahme der echten Oberfläche mit einer echten und einer überklebten Testabrechnung. Die Wartezeit auf die KI ist gerafft und so gekennzeichnet; alle Dokumente sind synthetisch.",
+      caption: "Demo mit Sprecher und Untertiteln: Live-Aufnahme der echten Oberfläche mit einer unveränderten (GRÜN) und einer überklebten Testabrechnung (ROT), danach der Röntgenblick auf den verdeckten Originalwert und der Aufbau. Die KI-Wartezeit ist gerafft und so gekennzeichnet; alle Dokumente sind synthetisch.",
     },
     hero: {
       tag: "Case Study",
@@ -14,12 +13,6 @@ export const caseStudyDocinspect = {
       pitch: "Gefälschte Einkommensnachweise sind ein Klassiker im Kreditbetrug. DocInspect prüft eine Gehaltsabrechnung in Sekunden: Rechnet sie? Stimmen Sozialabgaben und Kennungen? Wurde das PDF nachträglich bearbeitet? Gibt es den Arbeitgeber? Jeder Befund ist nachrechenbar — und die KI entscheidet nie über Betrug.",
       tags: ["Python", "PyMuPDF", "Codex CLI", "Pydantic", "Tesseract OCR", "FastAPI"],
     },
-    metrics: [
-      { value: "45/45", label: "manipulierte Abrechnungen erkannt (synthetisches Eval)" },
-      { value: "0", label: "fälschlich ROT auf Mustern echter Lohnprogramme" },
-      { value: "10/10", label: "erfundene Arbeitgeber per Websuche markiert" },
-      { value: "156", label: "automatisierte Tests" },
-    ],
     screenshots: [
       {
         src: "/case-studies/docinspect-report.png",
@@ -190,12 +183,11 @@ export const caseStudyDocinspect = {
     },
   },
   en: {
-    back: "Back to overview",
-    repoNote: "Private repository — access on request",
+    repoNote: "Private repository",
     demo: {
       src: "/projects/docinspect-demo-en.mp4",
       poster: "/projects/docinspect-demo-en.jpg",
-      caption: "60-second demo: live recording of the real interface with a genuine and a pasted-over test payslip. The AI wait time is sped up and labelled as such; all documents are synthetic.",
+      caption: "Narrated demo with subtitles: live recording of the real interface with an unaltered (GREEN) and a pasted-over test payslip (RED), then an x-ray of the hidden original value and the architecture. The AI wait time is sped up and labelled as such; all documents are synthetic.",
     },
     hero: {
       tag: "Case Study",
@@ -204,12 +196,6 @@ export const caseStudyDocinspect = {
       pitch: "Forged proof of income is a classic in credit fraud. DocInspect checks a German payslip in seconds: Does it add up? Are social security contributions and identifiers valid? Was the PDF edited afterwards? Does the employer exist? Every finding can be recalculated — and the AI never decides on fraud.",
       tags: ["Python", "PyMuPDF", "Codex CLI", "Pydantic", "Tesseract OCR", "FastAPI"],
     },
-    metrics: [
-      { value: "45/45", label: "manipulated payslips detected (synthetic eval)" },
-      { value: "0", label: "false RED on samples from real payroll software" },
-      { value: "10/10", label: "invented employers flagged via web search" },
-      { value: "156", label: "automated tests" },
-    ],
     screenshots: [
       {
         src: "/case-studies/docinspect-report.png",

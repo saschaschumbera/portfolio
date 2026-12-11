@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import CaseHeader from "./CaseHeader";
 import { useLang } from "../LanguageProvider";
 import { caseStudyDocinspect } from "@/lib/caseStudyDocinspectTranslations";
 
@@ -12,18 +11,10 @@ const SHOT_SIZE: Record<string, { width: number; height: number }> = {
   "/case-studies/docinspect-redacted.png": { width: 1596, height: 940 },
 };
 
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: "var(--text-3)" }}>
-      {children}
-    </p>
-  );
-}
-
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="pt-10 mt-16" style={{ borderTop: "1px solid var(--border)" }}>
-      <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-6" style={{ color: "var(--text-1)" }}>
+      <h2 className="font-display text-4xl md:text-5xl tracking-tight mb-6" style={{ color: "var(--text-1)" }}>
         {title}
       </h2>
       {children}
@@ -36,53 +27,13 @@ export default function DocInspectCaseStudy() {
   const tx = caseStudyDocinspect[lang];
 
   return (
-    <article className="px-6 pt-28 pb-24">
-      <div className="max-w-4xl mx-auto">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm mb-12 transition-colors text-[var(--text-3)] hover:text-[var(--text-1)]"
-        >
-          <ArrowLeft size={14} />
-          {tx.back}
-        </Link>
-
-        {/* Hero */}
-        <Label>{tx.hero.tag}</Label>
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-2" style={{ color: "var(--text-1)" }}>
-          {tx.hero.title}
-        </h1>
-        <p className="text-lg mb-6" style={{ color: "var(--accent)" }}>{tx.hero.subtitle}</p>
-        <p className="text-base md:text-lg leading-relaxed max-w-3xl mb-6" style={{ color: "var(--text-2)" }}>
-          {tx.hero.pitch}
-        </p>
-        <p className="text-xs font-mono mb-2" style={{ color: "var(--text-3)" }}>{tx.hero.tags.join(" · ")}</p>
-        <p className="text-xs" style={{ color: "var(--text-3)" }}>{tx.repoNote}</p>
-
-        {/* Kennzahlen */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-          {tx.metrics.map((m) => (
-            <div key={m.label} className="pt-3" style={{ borderTop: "1px solid var(--border)" }}>
-              <p className="text-2xl md:text-3xl font-semibold tracking-tight mb-1" style={{ color: "var(--text-1)" }}>
-                {m.value}
-              </p>
-              <p className="text-xs leading-snug" style={{ color: "var(--text-3)" }}>{m.label}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Demo-Video */}
-        <figure className="mt-16">
-          <div className="rounded-lg overflow-hidden" style={{ border: "1px solid var(--border)", background: "#0a0a0f" }}>
-            <video key={tx.demo.src} src={tx.demo.src} poster={tx.demo.poster} controls preload="metadata" playsInline
-                   className="block w-full aspect-video" />
-          </div>
-          <figcaption className="text-sm leading-relaxed mt-3" style={{ color: "var(--text-3)" }}>
-            {tx.demo.caption}
-          </figcaption>
-        </figure>
-
+    <article className="workflow-case">
+      <CaseHeader index={0} lead={tx.hero.pitch} caption={tx.demo.caption}>
+        <p className="workflow-tags"><span>{tx.hero.tags.join(" · ")}</span><span>{tx.repoNote}</span></p>
+      </CaseHeader>
+      <div className="work-shell workflow-body">
         {/* Screenshots */}
-        <div className="space-y-10 mt-16">
+        <div className="space-y-10">
           {tx.screenshots.map((s) => (
             <figure key={s.src}>
               <div className="rounded-lg overflow-hidden" style={{ border: "1px solid var(--border)" }}>

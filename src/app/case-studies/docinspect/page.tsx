@@ -7,8 +7,8 @@ import ChatBot from "@/components/ChatBot";
 export const metadata: Metadata = {
   title: "Case Study: DocInspect",
   description:
-    "Checking German payslips for credit applications: deterministic rules, PDF forensics and employer research decide — the AI only reads, every value is verified against the document, personal data is pseudonymised locally.",
-  alternates: { canonical: "/case-studies/docinspect" },
+    "Privates Projekt zur Prüfung synthetischer Gehaltsabrechnungen mit OCR, nachrechenbaren Regeln, PDF-Forensik und Arbeitgeber-Recherche.",
+  alternates: { canonical: "/case-studies/docinspect/" },
 };
 
 export default function DocInspectPage() {

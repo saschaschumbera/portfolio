@@ -9,6 +9,7 @@
     "dev": "next dev --webpack",
     "prebuild": "node scripts/fetch-chatbot-assets.mjs && tsx scripts/build-chatbot-index.mts",
     "build": "next build",
+    "postbuild": "node -e \"require('node:fs').rmSync('out/cv-sascha-schumbera.pdf', { force: true })\"",
     "start": "next start",
     "lint": "eslint"
   },

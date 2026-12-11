@@ -6,7 +6,7 @@ export const caseStudyPapierkram = {
     demo: {
       src: "/projects/papierkram-demo-de.mp4",
       poster: "/projects/papierkram-demo-de.jpg",
-      caption: "60-Sekunden-Demo: Live-Aufnahme der echten Web-Oberfläche mit vier Fragen an die Beispiel-Dokumente des Repos. Die Antworten sind echt und unbearbeitet; Wartezeit und Tippen sind gerafft und so gekennzeichnet.",
+      caption: "Demo mit Sprecher und Untertiteln: Live-Aufnahme der echten Web-Oberfläche mit drei Fragen an die fiktiven Beispiel-Dokumente – Antwort mit Fundstelle im Handbuch, Seriennummer aus einem gescannten Beleg (OCR), ehrliches „steht nicht drin“. Dazu, welcher Kontext ans Modell ging. Die Antworten sind echt und unbearbeitet; Wartezeit und Tippen sind gerafft und so gekennzeichnet.",
     },
     hero: {
       title: "Case Study: Papierkram-Orakel",
@@ -65,7 +65,7 @@ export const caseStudyPapierkram = {
           },
           {
             title: "3. Ganze Domain statt Suche — und die Kosten sichtbar",
-            content: "Retrieval mit vier Chunks war eine Antwort auf kleine Kontextfenster von 2023. Eine private Dokumentensammlung — ein Lebenslauf, alle Handbücher, ein Ordner Bauunterlagen — ist 10–60k Token und passt komplett in Claudes 200k. Also entscheidet ein Zeichen-Budget pro Wissensgebiet: passt alles rein, geht alles ans LLM; erst darüber schaltet die Hybrid-Suche zu. Unter jeder Antwort steht, wie groß der Dokument-Kontext war und ob der 1-Stunden-Prompt-Cache der Claude-CLI griff — Folgefragen ans selbe Gebiet kosten dann rund ein Zehntel.",
+            content: "Retrieval mit vier Chunks war eine Antwort auf kleine Kontextfenster von 2023. Eine private Dokumentensammlung — eine Anleitung, alle Handbücher, ein Ordner Bauunterlagen — ist 20–90k Token und passt komplett in Claudes 200k. Also entscheidet ein Zeichen-Budget pro Wissensgebiet: passt alles rein, geht alles ans LLM; erst darüber schaltet die Hybrid-Suche zu. Unter jeder Antwort steht, wie groß der Dokument-Kontext war und ob der 1-Stunden-Prompt-Cache der Claude-CLI griff — Folgefragen ans selbe Gebiet kosten dann rund ein Zehntel.",
           },
           {
             title: "4. OCR-Fallback für die analoge Realität",
@@ -144,7 +144,7 @@ export const caseStudyPapierkram = {
     demo: {
       src: "/projects/papierkram-demo-en.mp4",
       poster: "/projects/papierkram-demo-en.jpg",
-      caption: "60-second demo: live recording of the real web interface with four questions about the repo's sample documents. The answers are real and unedited; waiting and typing are sped up and labelled as such.",
+      caption: "Narrated demo with subtitles: live recording of the real web interface with three questions about the fictional sample documents – an answer with its passage in the manual, a serial number from a scanned receipt (OCR), and an honest “not in the documents”. Plus which context went to the model. The answers are real and unedited; waiting and typing are sped up and labelled as such.",
     },
     hero: {
       title: "Case Study: Papierkram-Orakel",
@@ -203,7 +203,7 @@ export const caseStudyPapierkram = {
           },
           {
             title: "3. Whole domain instead of search — and the cost made visible",
-            content: "Retrieval with four chunks was an answer to the small context windows of 2023. A private document collection — a CV, all the manuals, a folder of building paperwork — is 10–60k tokens and fits entirely into Claude's 200k. So a character budget per domain decides: if it all fits, it all goes to the LLM; only above that does hybrid search kick in. Below every answer sits the size of the document context and whether the Claude CLI's 1-hour prompt cache applied — follow-up questions to the same domain then cost roughly a tenth.",
+            content: "Retrieval with four chunks was an answer to the small context windows of 2023. A private document collection — one manual, all the manuals, a folder of building paperwork — is 20–90k tokens and fits entirely into Claude's 200k. So a character budget per domain decides: if it all fits, it all goes to the LLM; only above that does hybrid search kick in. Below every answer sits the size of the document context and whether the Claude CLI's 1-hour prompt cache applied — follow-up questions to the same domain then cost roughly a tenth.",
           },
           {
             title: "4. OCR fallback for analogue reality",

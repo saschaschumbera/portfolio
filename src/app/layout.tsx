@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -9,11 +9,11 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-// Weiche Serifenschrift fuer Ueberschriften (freundlicherer Auftritt seit Dezember 2026).
-const fraunces = Fraunces({
+const instrumentSerif = Instrument_Serif({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -27,41 +27,39 @@ export const viewport: Viewport = {
 };
 
 const siteDescription =
-  "AI-orientierter Softwareentwickler mit Schwerpunkt auf KI-gestützten Anwendungen und Automatisierungslösungen. Erfahrung in Finance, Banking und End-to-End AI-Produktentwicklung.";
+  "Werkschau privater KI- und Softwareprojekte von Sascha Schumbera: Dokumentenprüfung, lokales RAG mit Quellenpflicht, autonome Content-Pipelines und lokale Alltags-Tools.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sascha-schumbera.de"),
   title: {
-    default: "Sascha Schumbera — AI Developer",
+    default: "Sascha Schumbera — Private KI-Projekte",
     template: "%s | Sascha Schumbera",
   },
   description: siteDescription,
   keywords: [
-    "AI Developer",
-    "KI-Entwickler",
-    "Softwareentwickler",
-    "Kreditrisikosteuerung",
+    "Private KI-Projekte",
     "Dokumentenanalyse",
+    "RAG",
     "OCR",
     "LLM",
-    "Multi-Agent-Systeme",
+    "Agentic AI",
     "Python",
-    "Finance",
+    "Portfolio",
   ],
   authors: [{ name: "Sascha Schumbera", url: "https://sascha-schumbera.de" }],
   creator: "Sascha Schumbera",
   openGraph: {
     type: "website",
     url: "https://sascha-schumbera.de",
-    siteName: "Sascha Schumbera — AI Developer",
-    title: "Sascha Schumbera — AI Developer",
+    siteName: "Sascha Schumbera — Private KI-Projekte",
+    title: "Sascha Schumbera — Private KI-Projekte",
     description: siteDescription,
     locale: "de_DE",
     alternateLocale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sascha Schumbera — AI Developer",
+    title: "Sascha Schumbera — Private KI-Projekte",
     description: siteDescription,
   },
   robots: {
@@ -69,6 +67,9 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+// Synchronisiert gespeichertes Farbschema vor dem ersten Paint (Standard: dunkel).
+const themeInitScript = `(function(){try{var s=localStorage.getItem("beleg_theme");if(s==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`;
 
 export default function RootLayout({
   children,
@@ -78,14 +79,15 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
-          <LanguageProvider>
-            {children}
-          </LanguageProvider>
+          <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

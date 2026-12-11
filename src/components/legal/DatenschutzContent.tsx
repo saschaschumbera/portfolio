@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+
 import { useLang } from "@/components/LanguageProvider";
 
 export default function DatenschutzContent() {
@@ -8,13 +9,13 @@ export default function DatenschutzContent() {
   const isDE = lang === "de";
 
   return (
-    <main className="min-h-screen px-6 py-20">
+    <main className="min-h-screen px-6 pt-28 pb-20">
       <div className="max-w-3xl mx-auto">
         <header className="mb-10">
           <p className="text-sm mb-3" style={{ color: "var(--text-3)" }}>
             {isDE ? "Rechtliche Informationen" : "Legal Information"}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold mb-4">
+          <h1 className="font-display text-[clamp(2rem,10vw,4.5rem)] break-words mb-4">
             {isDE ? "Datenschutzerklärung" : "Privacy Policy"}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--text-2)" }}>
@@ -156,18 +157,18 @@ export default function DatenschutzContent() {
         </section>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link
+          <Link prefetch={false}
             href="/"
             className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85"
             style={{
               background: "var(--accent)",
-              color: "white",
+              color: "var(--bg-base)",
             }}
           >
             {isDE ? "Zur Startseite" : "Back to Home"}
           </Link>
-          <Link
-            href="/impressum"
+          <a
+            href="/impressum/"
             className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-opacity hover:opacity-85"
             style={{
               border: "1px solid var(--border)",
@@ -176,7 +177,7 @@ export default function DatenschutzContent() {
             }}
           >
             {isDE ? "Zum Impressum" : "Legal Notice"}
-          </Link>
+          </a>
         </div>
       </div>
     </main>

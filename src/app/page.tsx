@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Help from "@/components/Help";
 import About from "@/components/About";
 import Business from "@/components/Business";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
+import AssistantStage from "@/components/AssistantStage";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -19,9 +19,8 @@ const personJsonLd = {
   name: "Sascha Schumbera",
   url: "https://sascha-schumbera.de",
   image: "https://sascha-schumbera.de/profile.jpg",
-  jobTitle: "AI-orientierter Softwareentwickler",
   description:
-    "AI-orientierter Softwareentwickler mit über 10 Jahren Finance- und Banking-Erfahrung. Schwerpunkt: KI-gestützte Dokumentenanalyse, OCR-Workflows und Multi-Agent-Systeme.",
+    "Werkschau privater KI- und Softwareprojekte zu Dokumentenprüfung, Wissenssuche, Content-Automation und Haushaltsplanung.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Korschenbroich",
@@ -55,8 +54,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Help />
         <Projects />
+        <AssistantStage />
         <About />
         <Business />
         <Contact />

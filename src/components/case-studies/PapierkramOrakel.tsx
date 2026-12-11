@@ -1,12 +1,12 @@
 "use client";
 
+import Link from "next/link";
+
 import { motion } from "framer-motion";
 import { useRef } from "react";
 import { useInView } from "framer-motion";
-import Link from "next/link";
 import {
   ArrowLeft,
-  Library,
   Shuffle,
   ShieldCheck,
   Layers,
@@ -27,9 +27,10 @@ import {
 import { useIsMounted } from "@/hooks/useIsMounted";
 import { useLang } from "../LanguageProvider";
 import { useTheme } from "../ThemeProvider";
+import CaseHeader from "./CaseHeader";
 import { caseStudyPapierkram } from "@/lib/caseStudyPapierkramTranslations";
 
-const ACCENT = "#f97316";
+const ACCENT = "var(--verified)";
 
 const GithubIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -39,46 +40,9 @@ const GithubIcon = () => (
 
 function SectionTag({ children }: { children: React.ReactNode }) {
   return (
-    <p
-      className="text-xs font-semibold tracking-widest uppercase mb-3"
-      style={{ color: ACCENT }}
-    >
+    <p className="work-kicker mb-3">
       {children}
     </p>
-  );
-}
-
-function Metric({
-  value,
-  label,
-  delay,
-  inView,
-  mounted,
-}: {
-  value: string;
-  label: string;
-  delay: number;
-  inView: boolean;
-  mounted: boolean;
-}) {
-  return (
-    <motion.div
-      initial={mounted ? { opacity: 0, y: 20 } : false}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay }}
-      className="text-center p-5 rounded-xl"
-      style={{
-        border: "1px solid var(--border)",
-        background: "color-mix(in srgb, var(--bg-card) 60%, transparent)",
-      }}
-    >
-      <p className="text-3xl font-bold mb-1" style={{ color: ACCENT }}>
-        {value}
-      </p>
-      <p className="text-xs" style={{ color: "var(--text-3)" }}>
-        {label}
-      </p>
-    </motion.div>
   );
 }
 
@@ -92,7 +56,6 @@ export default function PapierkramOrakelCaseStudy() {
   const { theme } = useTheme();
   const tx = caseStudyPapierkram[lang];
 
-  const heroRef = useRef(null);
   const whyRef = useRef(null);
   const archRef = useRef(null);
   const shotsRef = useRef(null);
@@ -101,7 +64,6 @@ export default function PapierkramOrakelCaseStudy() {
   const engRef = useRef(null);
   const resultRef = useRef(null);
 
-  const heroInView = useInView(heroRef, { once: true, margin: "-50px" });
   const whyInView = useInView(whyRef, { once: true, margin: "-80px" });
   const archInView = useInView(archRef, { once: true, margin: "-80px" });
   const shotsInView = useInView(shotsRef, { once: true, margin: "-80px" });
@@ -110,155 +72,20 @@ export default function PapierkramOrakelCaseStudy() {
   const engInView = useInView(engRef, { once: true, margin: "-80px" });
   const resultInView = useInView(resultRef, { once: true, margin: "-80px" });
 
-  const metrics =
-    lang === "de"
-      ? [
-          { value: "100 %", label: "Suche & Ranking lokal" },
-          { value: "20/20", label: "Eval-Fragen korrekt" },
-          { value: "7", label: "Dateiformate inkl. Scans & Fotos" },
-          { value: "1", label: "Cloud-Schritt — austauschbar" },
-        ]
-      : [
-          { value: "100 %", label: "Search & Ranking Local" },
-          { value: "20/20", label: "Eval Questions Correct" },
-          { value: "7", label: "File Formats incl. Scans & Photos" },
-          { value: "1", label: "Cloud Step — Swappable" },
-        ];
-
   // Theme is only known on the client; fall back to dark (SSR default) until mounted.
   const diagramSrc = `/case-studies/papierkram-workflow-${lang}-${mounted ? theme : "dark"}.svg`;
 
   return (
     <div
-      className="min-h-screen"
+      className="min-h-screen workflow-case"
       style={{ background: "var(--bg-base)", color: "var(--text-1)" }}
     >
-      {/* ── Back link ───────────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-6 pt-24">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm transition-colors"
-          style={{ color: "var(--text-3)" }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.color = ACCENT;
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.color = "var(--text-3)";
-          }}
-        >
-          <ArrowLeft size={16} />
-          {tx.back}
-        </Link>
-      </div>
-
-      {/* ── Hero ────────────────────────────────────────────────── */}
-      <section ref={heroRef} className="pt-16 pb-20 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <motion.div
-            initial={mounted ? { opacity: 0, y: 30 } : false}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            <div
-              className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6"
-              style={{ background: `${ACCENT}15` }}
-            >
-              <Library size={28} style={{ color: ACCENT }} />
-            </div>
-
-            <h1
-              className="text-4xl md:text-5xl font-bold mb-4 leading-tight"
-              style={{ color: "var(--text-1)" }}
-            >
-              {tx.hero.title.split(":")[0]}:
-              <br />
-              <span
-                className="text-transparent bg-clip-text"
-                style={{
-                  backgroundImage: `linear-gradient(135deg, ${ACCENT}, #f59e0b)`,
-                }}
-              >
-                {tx.hero.title.split(":")[1]?.trim()}
-              </span>
-            </h1>
-
-            <p
-              className="text-lg md:text-xl mb-3 font-medium"
-              style={{ color: "var(--text-2)" }}
-            >
-              {tx.hero.subtitle}
-            </p>
-
-            <p
-              className="text-sm max-w-2xl mx-auto mb-8 leading-relaxed"
-              style={{ color: "var(--text-3)" }}
-            >
-              {tx.hero.pitch}
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-2 mb-6">
-              {tx.hero.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 text-xs rounded-full font-medium"
-                  style={{
-                    background: `${ACCENT}12`,
-                    border: `1px solid ${ACCENT}30`,
-                    color: ACCENT,
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex justify-center mb-12">
-              <a
-                href={tx.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all"
-                style={{ border: "1px solid var(--border)", color: "var(--text-2)" }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = ACCENT;
-                  (e.currentTarget as HTMLElement).style.color = ACCENT;
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-                  (e.currentTarget as HTMLElement).style.color = "var(--text-2)";
-                }}
-              >
-                <GithubIcon />
-                {tx.repoLabel}
-              </a>
-            </div>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {metrics.map((m, i) => (
-              <Metric
-                key={m.label}
-                value={m.value}
-                label={m.label}
-                delay={0.1 * i + 0.3}
-                inView={heroInView}
-                mounted={mounted}
-              />
-            ))}
-          </div>
-
-          {/* Demo-Video */}
-          <figure className="mt-12 text-left">
-            <div className="rounded-lg overflow-hidden" style={{ border: "1px solid var(--border)", background: "#0a0a0f" }}>
-              <video key={tx.demo.src} src={tx.demo.src} poster={tx.demo.poster} controls preload="metadata" playsInline
-                     className="block w-full aspect-video" />
-            </div>
-            <figcaption className="text-sm leading-relaxed mt-3" style={{ color: "var(--text-3)" }}>
-              {tx.demo.caption}
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+      <CaseHeader index={1} lead={tx.hero.pitch} caption={tx.demo.caption}>
+        <p className="workflow-tags">
+          <span>{tx.hero.tags.join(" · ")}</span>
+          <a className="work-action" href={tx.repoUrl} target="_blank" rel="noopener noreferrer"><GithubIcon />{tx.repoLabel}</a>
+        </p>
+      </CaseHeader>
 
       {/* ── Why ─────────────────────────────────────────────────── */}
       <section
@@ -274,7 +101,7 @@ export default function PapierkramOrakelCaseStudy() {
           >
             <SectionTag>{lang === "de" ? "Motivation" : "Motivation"}</SectionTag>
             <h2
-              className="text-3xl font-bold mb-3"
+              className="font-display text-4xl md:text-5xl tracking-tight mb-3"
               style={{ color: "var(--text-1)" }}
             >
               {tx.sections.why.title}
@@ -322,7 +149,7 @@ export default function PapierkramOrakelCaseStudy() {
           >
             <SectionTag>{lang === "de" ? "Architektur" : "Architecture"}</SectionTag>
             <h2
-              className="text-3xl font-bold mb-3"
+              className="font-display text-4xl md:text-5xl tracking-tight mb-3"
               style={{ color: "var(--text-1)" }}
             >
               {tx.sections.architecture.title}
@@ -425,7 +252,7 @@ export default function PapierkramOrakelCaseStudy() {
           >
             <SectionTag>Deep Dives</SectionTag>
             <h2
-              className="text-3xl font-bold mb-10"
+              className="font-display text-4xl md:text-5xl tracking-tight mb-10"
               style={{ color: "var(--text-1)" }}
             >
               {tx.sections.deepDives.title}
@@ -448,8 +275,8 @@ export default function PapierkramOrakelCaseStudy() {
                       "color-mix(in srgb, var(--bg-card) 50%, transparent)",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = `${ACCENT}40`;
-                    (e.currentTarget as HTMLElement).style.boxShadow = `0 0 20px ${ACCENT}08`;
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--border-strong)";
+                    (e.currentTarget as HTMLElement).style.boxShadow = "none";
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
@@ -459,7 +286,7 @@ export default function PapierkramOrakelCaseStudy() {
                   <div className="flex items-start gap-4">
                     <div
                       className="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center mt-0.5"
-                      style={{ background: `${ACCENT}12` }}
+                      style={{ background: "var(--verified-soft)" }}
                     >
                       <Icon size={18} style={{ color: ACCENT }} />
                     </div>
@@ -495,7 +322,7 @@ export default function PapierkramOrakelCaseStudy() {
           >
             <SectionTag>{tx.sections.llmSwap.tag}</SectionTag>
             <h2
-              className="text-3xl font-bold mb-3"
+              className="font-display text-4xl md:text-5xl tracking-tight mb-3"
               style={{ color: "var(--text-1)" }}
             >
               {tx.sections.llmSwap.title}
@@ -519,15 +346,15 @@ export default function PapierkramOrakelCaseStudy() {
                   transition={{ duration: 0.4, delay: 0.12 * i + 0.2 }}
                   className="p-6 rounded-xl"
                   style={{
-                    border: i === 1 ? `1px solid ${ACCENT}50` : "1px solid var(--border)",
+                    border: i === 1 ? "1px solid var(--verified)" : "1px solid var(--border)",
                     background:
                       "color-mix(in srgb, var(--bg-card) 60%, transparent)",
-                    boxShadow: i === 1 ? `0 0 24px ${ACCENT}10` : "none",
+                    boxShadow: i === 1 ? "none" : "none",
                   }}
                 >
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
-                    style={{ background: `${ACCENT}12` }}
+                    style={{ background: "var(--verified-soft)" }}
                   >
                     <Icon size={18} style={{ color: ACCENT }} />
                   </div>
@@ -574,7 +401,7 @@ export default function PapierkramOrakelCaseStudy() {
             >
               <SectionTag>{tx.sections.engineering.tag}</SectionTag>
               <h2
-                className="text-3xl font-bold mb-10"
+                className="font-display text-4xl md:text-5xl tracking-tight mb-10"
                 style={{ color: "var(--text-1)" }}
               >
                 {tx.sections.engineering.title}
@@ -599,7 +426,7 @@ export default function PapierkramOrakelCaseStudy() {
                   >
                     <div
                       className="w-9 h-9 rounded-lg flex items-center justify-center mb-3"
-                      style={{ background: `${ACCENT}12` }}
+                      style={{ background: "var(--verified-soft)" }}
                     >
                       <Icon size={16} style={{ color: ACCENT }} />
                     </div>
@@ -631,7 +458,7 @@ export default function PapierkramOrakelCaseStudy() {
             >
               <SectionTag>{lang === "de" ? "Ergebnis" : "Result"}</SectionTag>
               <h2
-                className="text-3xl font-bold mb-6"
+                className="font-display text-4xl md:text-5xl tracking-tight mb-6"
                 style={{ color: "var(--text-1)" }}
               >
                 {tx.sections.results.title}
@@ -640,10 +467,10 @@ export default function PapierkramOrakelCaseStudy() {
               <div
                 className="max-w-3xl mx-auto p-8 rounded-2xl"
                 style={{
-                  border: `1px solid ${ACCENT}30`,
+                  border: "1px solid var(--border-strong)",
                   background:
                     "color-mix(in srgb, var(--bg-card) 60%, transparent)",
-                  boxShadow: `0 0 40px ${ACCENT}08`,
+                  boxShadow: "none",
                 }}
               >
                 <ShieldCheck
@@ -708,13 +535,13 @@ export default function PapierkramOrakelCaseStudy() {
               transition={{ duration: 0.5, delay: 0.6 }}
               className="mt-16 text-center"
             >
-              <Link
-                href="/#projects"
+              <Link prefetch={false}
+                href="/#file-papierkram-orakel"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-full transition-all"
                 style={{
                   background: ACCENT,
                   color: "#fff",
-                  boxShadow: `0 0 20px ${ACCENT}40`,
+                  boxShadow: "none",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.opacity = "0.9";

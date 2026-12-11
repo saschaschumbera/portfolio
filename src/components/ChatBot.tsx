@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useEffectEvent, useCallback } from "react";
 import { X, Send, Bot, Sparkles } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { findAnswer, SUGGESTIONS, SUGGESTIONS_EN, findAnswerEn } from "./chatbotKnowledge";
 import { initSemantic, isSemanticReady, onSemanticProgress, semanticAnswer } from "./chatbotSemantic";
 import { useIsMounted } from "@/hooks/useIsMounted";
@@ -92,8 +91,6 @@ export default function ChatBot() {
   const [semanticStatus, setSemanticStatus] = useState<"idle" | "loading" | "ready">("idle");
   // Model download progress (0–100), shown while semanticStatus === "loading".
   const [loadProgress, setLoadProgress] = useState(0);
-  // Animated teaser bubble above the closed bot button (shown once per session).
-  const [showHint, setShowHint] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const suppressClickUntilRef = useRef(0);
@@ -141,52 +138,7 @@ export default function ChatBot() {
     initSemantic().catch(() => {});
   }, []);
 
-  // Preload the model shortly after page load so it's usually ready on first
-  // open — but only on desktop-class devices without data saver: the model
-  // files are ~130 MB, too heavy to push unasked onto mobile connections.
-  // There the touch warm-up plus the visible progress bar carry the UX.
-  useEffect(() => {
-    if (!mounted) return;
-    type NetInfo = { saveData?: boolean; effectiveType?: string };
-    const conn = (navigator as Navigator & { connection?: NetInfo }).connection;
-    if (conn?.saveData) return;
-    if (conn?.effectiveType && /(^|\b)(2g|3g)\b/.test(conn.effectiveType)) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const timer = window.setTimeout(() => initSemantic().catch(() => {}), 3500);
-    return () => window.clearTimeout(timer);
-  }, [mounted]);
 
-  const dismissHint = useCallback(() => {
-    setShowHint(false);
-    try { localStorage.setItem("chatbot_hint_dismissed", "1"); } catch {}
-  }, []);
-
-  // Reveal the teaser once per session shortly after page load, never while the
-  // chat is open. Auto-hides after 8s; a manual dismiss or opening the chat
-  // suppresses it permanently.
-  useEffect(() => {
-    if (!mounted || open) return;
-    try {
-      if (localStorage.getItem("chatbot_hint_dismissed") || sessionStorage.getItem("chatbot_hint_shown")) return;
-    } catch {}
-    const showTimer = window.setTimeout(() => {
-      setShowHint(true);
-      try { sessionStorage.setItem("chatbot_hint_shown", "1"); } catch {}
-    }, 1200);
-    const hideTimer = window.setTimeout(() => setShowHint(false), 9200);
-    return () => {
-      window.clearTimeout(showTimer);
-      window.clearTimeout(hideTimer);
-    };
-  }, [mounted, open]);
-
-  // Opening the chat hides the teaser for good.
-  useEffect(() => {
-    if (open) {
-      setShowHint(false);
-      try { localStorage.setItem("chatbot_hint_dismissed", "1"); } catch {}
-    }
-  }, [open]);
 
   useEffect(() => {
     return () => {
@@ -219,14 +171,24 @@ export default function ChatBot() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // Lets other components (e.g. the hero CTA) open the chat.
+  const sendFromStage = useEffectEvent((question: string) => send(question));
+
+  // The hero, search and assistant section share the same chat.
   useEffect(() => {
-    const onOpenRequest = () => {
+    const onOpenRequest = (event: Event) => {
       openedAtRef.current = Date.now();
       setOpen(true);
+      if (event instanceof CustomEvent && typeof event.detail === "string" && event.detail.trim()) {
+        sendFromStage(event.detail);
+      }
     };
+    const close = () => setOpen(false);
     window.addEventListener("chatbot:open", onOpenRequest);
-    return () => window.removeEventListener("chatbot:open", onOpenRequest);
+    window.addEventListener("chatbot:close", close);
+    return () => {
+      window.removeEventListener("chatbot:open", onOpenRequest);
+      window.removeEventListener("chatbot:close", close);
+    };
   }, []);
 
   function setChatOpen(next: boolean) {
@@ -318,13 +280,44 @@ export default function ChatBot() {
     }, ANSWER_DELAY_MS);
   }
 
+  // Der feste Button sitzt unten rechts, genau dort, wo Videos ihre Vollbild-/Menü-Schaltflächen haben.
+  // Überdeckt er ein Video, blendet er sich aus, bis wieder weitergescrollt ist.
+  const fabRef = useRef<HTMLDivElement>(null);
+  const [overVideo, setOverVideo] = useState(false);
+  useEffect(() => {
+    if (!mounted) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const fab = fabRef.current?.getBoundingClientRect();
+      if (!fab) return;
+      const hit = Array.from(document.querySelectorAll("video")).some((video) => {
+        const r = video.getBoundingClientRect();
+        return r.width > 0 && r.left < fab.right + 8 && r.right > fab.left - 8 && r.top < fab.bottom + 8 && r.bottom > fab.top - 8;
+      });
+      setOverVideo(hit);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [mounted]);
+  const fabHidden = overVideo && !open;
+
   if (!mounted) return null;
 
   return (
     <>
       {/* Floating button */}
       <div
+        ref={fabRef}
         className={`fixed${open ? " hidden sm:block" : ""}`}
+        aria-hidden={fabHidden || undefined}
         onPointerEnter={warmupSemantic}
         onTouchStart={warmupSemantic}
         style={{
@@ -333,90 +326,39 @@ export default function ChatBot() {
           zIndex: 2147483001,
           right: "calc(1rem + env(safe-area-inset-right))",
           bottom: "calc(1rem + env(safe-area-inset-bottom))",
+          opacity: fabHidden ? 0 : 1,
+          transform: fabHidden ? "scale(0.85)" : "none",
+          pointerEvents: fabHidden ? "none" : undefined,
+          visibility: fabHidden ? "hidden" : "visible",
+          transition: fabHidden
+            ? "opacity .2s, transform .2s, visibility 0s .2s"
+            : "opacity .2s, transform .2s, visibility 0s",
         }}
       >
-        <AnimatePresence>
-          {showHint && !open && (
-            <motion.div
-              key="chat-hint"
-              initial={{ opacity: 0, y: 12, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.9 }}
-              transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              style={{ position: "absolute", bottom: "calc(100% + 0.85rem)", right: 0, zIndex: 3 }}
-            >
-              <div className="relative chatbot-float">
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); dismissHint(); setChatOpen(true); }}
-                  className="block text-left rounded-2xl px-3.5 py-2.5 shadow-xl shadow-black/25"
-                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)", width: "min(15rem, 70vw)" }}
-                  aria-label={isEN ? "Open chat" : "Chat öffnen"}
-                >
-                  <span className="flex items-center gap-1.5 mb-0.5">
-                    <Sparkles size={13} className="text-(--accent)" />
-                    <span className="text-[11px] font-semibold tracking-wide uppercase text-(--accent)">
-                      {isEN ? "AI Assistant" : "KI-Assistent"}
-                    </span>
-                  </span>
-                  <p className="text-xs sm:text-sm font-medium leading-snug" style={{ color: "var(--text-1)" }}>
-                    {isEN
-                      ? "Ask me anything about Sascha — skills, projects, career …"
-                      : "Frag mich alles über Sascha — Skills, Projekte, Werdegang …"}
-                  </p>
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); dismissHint(); }}
-                  aria-label={isEN ? "Dismiss" : "Ausblenden"}
-                  className="absolute -top-2 -left-2 w-5 h-5 rounded-full flex items-center justify-center shadow-md"
-                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-2)" }}
-                >
-                  <X size={11} />
-                </button>
-                {/* Tail pointing down toward the bot icon */}
-                <span
-                  className="absolute"
-                  style={{
-                    right: "1.05rem",
-                    bottom: "-0.38rem",
-                    width: "0.75rem",
-                    height: "0.75rem",
-                    background: "var(--bg-card)",
-                    borderRight: "1px solid var(--border)",
-                    borderBottom: "1px solid var(--border)",
-                    transform: "rotate(45deg)",
-                  }}
-                />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        {!open && (
-          <>
-            <span className="absolute inset-0 rounded-full bg-(--accent) animate-ping opacity-75" style={{ pointerEvents: "none" }} />
-            <span className="absolute inset-0 rounded-full bg-(--accent) animate-ping opacity-75" style={{ pointerEvents: "none", animationDelay: "0.75s" }} />
-          </>
-        )}
+        {/* Floating fallback button (kein aufdringlicher Teaser mehr; Zugang auch ueber Cmd+K und Hero) */}
         <button
           type="button"
           onTouchEnd={onButtonTouchEnd}
           onClick={onButtonClick}
-          className="absolute inset-0 rounded-full bg-(--accent) text-white shadow-lg shadow-(--accent)/30 flex items-center justify-center"
+          className="absolute inset-0 rounded-full flex items-center justify-center transition-colors hover:border-[var(--verified)]"
           style={{
+            background: "var(--bg-card)",
+            border: "1px solid var(--border-strong)",
+            color: "var(--text-1)",
+            boxShadow: "var(--shadow)",
             WebkitTapHighlightColor: "transparent",
             cursor: "pointer",
             userSelect: "none",
             zIndex: 1,
           }}
-          aria-label="Chat öffnen"
+          aria-label={open ? (isEN ? "Close chat" : "Chat schließen") : (isEN ? "Open chat" : "Chat öffnen")}
           aria-expanded={open}
           aria-controls="portfolio-chat-window"
         >
-          {open ? <X size={22} /> : (
-            <span className="relative chatbot-wave" style={{ pointerEvents: "none" }}>
-              <Bot size={22} />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#22c55e] border border-(--accent)" />
+          {open ? <X size={20} /> : (
+            <span className="relative" style={{ pointerEvents: "none" }}>
+              <Bot size={20} style={{ color: "var(--verified)" }} />
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full" style={{ background: "var(--verified)" }} />
             </span>
           )}
         </button>
@@ -436,14 +378,14 @@ export default function ChatBot() {
           type="button"
           className="absolute inset-0 bg-black/35"
           onClick={onBackdropClick}
-          aria-label="Chat schließen"
+          aria-label={isEN ? "Close chat" : "Chat schließen"}
         />
 
         <div
           id="portfolio-chat-window"
           role="dialog"
           aria-modal="true"
-          aria-label="Sascha Chatbot"
+          aria-label={isEN ? "Portfolio assistant" : "Portfolio-Assistent"}
           className="absolute rounded-2xl shadow-2xl shadow-black/40 flex flex-col overflow-hidden left-2 right-2 top-2 bottom-2 sm:left-auto sm:right-6 sm:top-auto sm:bottom-24 sm:w-[38rem] lg:w-[42rem] sm:min-h-[34rem]"
           style={{
             border: "1px solid var(--border)",
@@ -463,7 +405,7 @@ export default function ChatBot() {
                 <p className="text-sm sm:text-[15px] font-semibold" style={{ color: "var(--text-1)" }}>{isEN ? "Sascha's Assistant" : "Sascha's Assistent"}</p>
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
-                  <p className="text-xs sm:text-sm" style={{ color: "var(--text-3)" }}>Online</p>
+                  <p className="text-xs sm:text-sm" style={{ color: "var(--text-3)" }}>{isEN ? "Local" : "Lokal"}</p>
                   {semanticStatus === "ready" && (
                     <span className="flex items-center gap-1 text-xs sm:text-sm font-medium text-(--accent)" title={isEN ? "AI semantic search active" : "KI-Semantiksuche aktiv"}>
                       <span style={{ color: "var(--text-3)" }}>·</span>
@@ -487,7 +429,7 @@ export default function ChatBot() {
                 onClick={() => setChatOpen(false)}
                 className="ml-auto w-7 h-7 rounded-full flex items-center justify-center"
                 style={{ border: "1px solid var(--border)", color: "var(--text-2)" }}
-                aria-label="Chat schließen"
+                aria-label={isEN ? "Close chat" : "Chat schließen"}
               >
                 <X size={14} />
               </button>
@@ -512,7 +454,7 @@ export default function ChatBot() {
               {messages.map((msg, i) =>
                 msg.role === "user" ? (
                   <div key={i} className="flex justify-end">
-                    <div className="max-w-[82%] px-3 py-2 rounded-2xl rounded-br-sm text-sm sm:text-[15px] leading-relaxed bg-(--accent) text-white">
+                    <div className="max-w-[82%] px-3 py-2 rounded-2xl rounded-br-sm text-sm sm:text-[15px] leading-relaxed bg-(--accent) text-(--bg-base)">
                       {msg.content}
                     </div>
                   </div>
@@ -587,7 +529,7 @@ export default function ChatBot() {
                 <button
                   type="submit"
                   disabled={!input.trim() || thinking}
-                  className="w-10 h-10 rounded-full bg-(--accent) flex items-center justify-center text-white hover:bg-(--accent-h) transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
+                  className="w-10 h-10 rounded-full bg-(--accent) flex items-center justify-center text-(--bg-base) hover:bg-(--accent-h) transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
                 >
                   <Send size={15} />
                 </button>

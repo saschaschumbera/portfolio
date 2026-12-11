@@ -1,86 +1,32 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-
-export const alt = "Sascha Schumbera — AI Developer";
+export const alt = "Sascha Schumbera · Werkschau privater KI- und Softwareprojekte";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#fbf7f2",
-          backgroundImage:
-            "radial-gradient(circle at 20% 30%, rgba(200,86,45,0.14), transparent 45%), radial-gradient(circle at 80% 70%, rgba(217,154,43,0.14), transparent 45%)",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            padding: "10px 28px",
-            borderRadius: 999,
-            border: "1px solid rgba(95,143,114,0.35)",
-            background: "#e3efe6",
-            color: "#5f8f72",
-            fontSize: 26,
-            marginBottom: 44,
-          }}
-        >
-          AI &amp; Automatisierung im Finanzkontext
+    <div style={{
+      width: "100%", height: "100%", display: "flex", padding: 48, background: "#0c0c0a",
+      color: "#f0ebe1", fontFamily: "sans-serif",
+    }}>
+      <div style={{
+        width: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between",
+        border: "1px solid #49463d", padding: 45,
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-between", color: "#3fd39a", fontSize: 24 }}>
+          <span>WERKSCHAU</span><span>01–04</span>
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 96,
-            fontWeight: 700,
-            color: "#2b2420",
-            letterSpacing: -2,
-          }}
-        >
-          Sascha&nbsp;
-          <span
-            style={{
-              backgroundImage: "linear-gradient(90deg, #c8562d, #d99a2b)",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            Schumbera
-          </span>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <span style={{ fontSize: 77, letterSpacing: -4 }}>Sascha Schumbera</span>
+          <span style={{ fontSize: 36, color: "#c5beb0" }}>Private KI- und Softwareprojekte</span>
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 36,
-            color: "#5b5049",
-            marginTop: 24,
-          }}
-        >
-          AI-orientierter Softwareentwickler · 10+ Jahre Finance
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 26,
-            color: "#c8562d",
-            marginTop: 56,
-          }}
-        >
-          sascha-schumbera.de
+        <div style={{ display: "flex", borderTop: "1px solid #49463d", paddingTop: 20, fontSize: 23, color: "#c5beb0" }}>
+          DocInspect · Papierkram-Orakel · Content Autopilot · Essensplan
         </div>
       </div>
-    ),
-    { ...size }
+    </div>,
+    size,
   );
 }
