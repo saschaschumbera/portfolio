@@ -1,5 +1,5 @@
 export const projectRoutes = [
-  { id: "docinspect", demo: "docinspect", github: null },
+  { id: "docinspect", demo: "docinspect", github: "https://github.com/saschaschumbera/docinspect" },
   { id: "papierkram-orakel", demo: "papierkram", github: "https://github.com/saschaschumbera/papierkram-orakel" },
   { id: "tiktok-autopilot", demo: "tiktok", github: null },
   { id: "essensplan", demo: "essensplan", github: null },

@@ -61,7 +61,7 @@ export const caseStudyPapierkram = {
           },
           {
             title: "2. Ein Failure Mode — und die Konsequenz für die Architektur",
-            content: "Das LLM bekommt ausschließlich die gefundenen Textstellen plus die Anweisung, jede Aussage mit [Quelle: Datei | Ort] zu belegen und Nichtwissen zuzugeben. Ein Praxistest deckte die Kehrseite auf: Bei einer 20-seitigen Baubeschreibung antwortete das System auf »wie viele Steckdosen pro Etage« mit »steht nicht in den Unterlagen« — obwohl die raumweise Elektroliste auf Seite 15–17 stand. Die Diagnose zog sich durch alle drei Retrieval-Stufen: Der Bi-Encoder bildet knappe Stichpunktlisten weit weg von Prosa-Fragen ab, der Reranker schob die BM25-Treffer sogar aktiv nach hinten, und vier Chunks fassen keine vier Seiten Raumlisten. Konsequenz: Passt ein Wissensgebiet ins Kontextfenster, wird gar nicht mehr gesucht — das ganze Dokument geht ans LLM.",
+            content: "Das LLM bekommt ausschließlich die gefundenen Textstellen plus die Anweisung, jede Aussage zu nummerieren, den Wortlaut aus dem Dokument zu zitieren und Nichtwissen zuzugeben. Der Code sucht jedes Zitat in den gesendeten Textstellen: Nur was wörtlich gefunden wird, gilt als belegt, Datei und Seite kommen vom Fundort, nicht vom Modell. Ein Praxistest deckte die Kehrseite auf: Bei einer 20-seitigen Baubeschreibung antwortete das System auf »wie viele Steckdosen pro Etage« mit »steht nicht in den Unterlagen« — obwohl die raumweise Elektroliste auf Seite 15–17 stand. Die Diagnose zog sich durch alle drei Retrieval-Stufen: Der Bi-Encoder bildet knappe Stichpunktlisten weit weg von Prosa-Fragen ab, der Reranker schob die BM25-Treffer sogar aktiv nach hinten, und vier Chunks fassen keine vier Seiten Raumlisten. Konsequenz: Passt ein Wissensgebiet ins Kontextfenster, wird gar nicht mehr gesucht — das ganze Dokument geht ans LLM.",
           },
           {
             title: "3. Ganze Domain statt Suche — und die Kosten sichtbar",
@@ -133,7 +133,7 @@ export const caseStudyPapierkram = {
       },
       results: {
         title: "Ergebnis",
-        content: "Das System beantwortet im Eval 20 von 20 Testfragen korrekt und mit richtiger Quelle — darunter die klassische RAG-Falle fast identischer Artikelnummern und ein nur per OCR lesbares Scan-PDF; abgesichert durch 36 Offline-Unit-Tests. Im Praxistest mit echten Hausbau-Dokumenten lieferte es seitengenaue Antworten aus einer 20-seitigen Baubeschreibung und kombinierte Behördenschreiben und Leitfaden zu einer sauber zitierten Antwort. Ein dabei aufgedeckter Retrieval-Fehler führte zur wichtigsten Architektur-Entscheidung: Passt ein Wissensgebiet ins Kontextfenster, sieht das Modell es ganz — kein Raten, keine Lücken.",
+        content: "Das System beantwortet im Eval 20 von 20 Testfragen korrekt und mit richtiger Quelle — darunter die klassische RAG-Falle fast identischer Artikelnummern und ein nur per OCR lesbares Scan-PDF; alle 51 Zitate standen wörtlich im Dokument; abgesichert durch 56 Offline-Tests. Im Praxistest mit echten Hausbau-Dokumenten lieferte es seitengenaue Antworten aus einer 20-seitigen Baubeschreibung und kombinierte Behördenschreiben und Leitfaden zu einer sauber zitierten Antwort. Ein dabei aufgedeckter Retrieval-Fehler führte zur wichtigsten Architektur-Entscheidung: Passt ein Wissensgebiet ins Kontextfenster, sieht das Modell es ganz — kein Raten, keine Lücken.",
       },
     },
   },
@@ -199,7 +199,7 @@ export const caseStudyPapierkram = {
           },
           {
             title: "2. A failure mode — and its consequence for the architecture",
-            content: "The LLM receives nothing but the retrieved passages plus the instruction to back every statement with [source: file | location] and to admit ignorance. A real-world test exposed the flip side: for a 20-page construction specification, the system answered \"how many power sockets per floor\" with \"that's not in the documents\" — even though the room-by-room electrical list was on pages 15–17. The diagnosis ran through all three retrieval stages: the bi-encoder maps terse bullet lists far away from prose questions, the reranker actively pushed the BM25 hits down, and four chunks can't hold four pages of room lists. Consequence: if a knowledge domain fits into the context window, no search happens at all — the whole document goes to the LLM.",
+            content: "The LLM receives nothing but the retrieved passages plus the instruction to number every statement, quote the document verbatim and admit ignorance. The code searches for every quote in the passages it sent: only what is found verbatim counts as backed, and file and page come from where it was found, not from the model. A real-world test exposed the flip side: for a 20-page construction specification, the system answered \"how many power sockets per floor\" with \"that's not in the documents\" — even though the room-by-room electrical list was on pages 15–17. The diagnosis ran through all three retrieval stages: the bi-encoder maps terse bullet lists far away from prose questions, the reranker actively pushed the BM25 hits down, and four chunks can't hold four pages of room lists. Consequence: if a knowledge domain fits into the context window, no search happens at all — the whole document goes to the LLM.",
           },
           {
             title: "3. Whole domain instead of search — and the cost made visible",
@@ -271,7 +271,7 @@ export const caseStudyPapierkram = {
       },
       results: {
         title: "Result",
-        content: "The system answers 20 out of 20 eval questions correctly and with the right source — including the classic RAG trap of near-identical part numbers and a scan-PDF readable only via OCR; backed by 36 offline unit tests. In a real-world test with actual home-building documents it delivered page-accurate answers from a 20-page construction specification and combined an authority letter and a guideline into one cleanly cited answer. A retrieval failure discovered in the process led to the most important architecture decision: if a knowledge domain fits into the context window, the model sees all of it — no guessing, no gaps.",
+        content: "The system answers 20 out of 20 eval questions correctly and with the right source — including the classic RAG trap of near-identical part numbers and a scan-PDF readable only via OCR; all 51 quotes were found verbatim; backed by 56 offline tests. In a real-world test with actual home-building documents it delivered page-accurate answers from a 20-page construction specification and combined an authority letter and a guideline into one cleanly cited answer. A retrieval failure discovered in the process led to the most important architecture decision: if a knowledge domain fits into the context window, the model sees all of it — no guessing, no gaps.",
       },
     },
   },

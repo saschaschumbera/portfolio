@@ -4,6 +4,7 @@ import Image from "next/image";
 import CaseHeader from "./CaseHeader";
 import { useLang } from "../LanguageProvider";
 import { caseStudyDocinspect } from "@/lib/caseStudyDocinspectTranslations";
+import { projectRoutes } from "@/lib/projectStories";
 
 const SHOT_SIZE: Record<string, { width: number; height: number }> = {
   "/case-studies/docinspect-report.png": { width: 1744, height: 1630 },
@@ -29,7 +30,7 @@ export default function DocInspectCaseStudy() {
   return (
     <article className="workflow-case">
       <CaseHeader index={0} lead={tx.hero.pitch} caption={tx.demo.caption}>
-        <p className="workflow-tags"><span>{tx.hero.tags.join(" · ")}</span><span>{tx.repoNote}</span></p>
+        <p className="workflow-tags"><span>{tx.hero.tags.join(" · ")}</span><a href={projectRoutes[0].github}>{tx.repoNote}</a></p>
       </CaseHeader>
       <div className="work-shell workflow-body">
         {/* Screenshots */}

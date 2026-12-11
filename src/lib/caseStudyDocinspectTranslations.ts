@@ -1,6 +1,6 @@
 export const caseStudyDocinspect = {
   de: {
-    repoNote: "Privates Repository",
+    repoNote: "Code auf GitHub",
     demo: {
       src: "/projects/docinspect-demo-de.mp4",
       poster: "/projects/docinspect-demo-de.jpg",
@@ -183,7 +183,7 @@ export const caseStudyDocinspect = {
     },
   },
   en: {
-    repoNote: "Private repository",
+    repoNote: "Code on GitHub",
     demo: {
       src: "/projects/docinspect-demo-en.mp4",
       poster: "/projects/docinspect-demo-en.jpg",

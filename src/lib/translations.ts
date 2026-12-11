@@ -24,7 +24,7 @@ export const t = {
         f1: {
           tag: "BELEG [01]",
           title: "Wie die Projekte Ergebnisse prüfen",
-          body: "DocInspect erkannte 45 von 45 synthetischen Manipulationen. Das Orakel beantwortete 20 von 20 Eval-Fragen mit Quelle. Beim Autopilot sind 563 Tests grün. Essensplan kontrolliert den Warenkorb nach der Übertragung.",
+          body: "DocInspect erkannte 45 von 45 synthetischen Manipulationen. Das Orakel beantwortete 20 von 20 Eval-Fragen mit Quelle, und alle 51 Zitate standen wörtlich im Dokument. Beim Autopilot sind 563 Tests grün. Essensplan kontrolliert den Warenkorb nach der Übertragung.",
         },
         f2: {
           tag: "BELEG [02]",
@@ -103,7 +103,7 @@ export const t = {
         {
           title: "DocInspect",
           subtitle: "Prüfung von Gehaltsabrechnungen für Kreditanträge",
-          status: "Privates Projekt · synthetisches Eval",
+          status: "Open Source · synthetisches Eval",
           demoCaption: "Live-Aufnahme mit Sprecher und Untertiteln · KI-Wartezeit gerafft · ca. 1 Min.",
           description: "Prüft eine Gehaltsabrechnung in Sekunden auf Manipulation: Rechnet sie? Stimmen Sozialabgaben, Steuer-ID und SV-Nummer? Wurde das PDF nachträglich bearbeitet? Gibt es den Arbeitgeber? Die KI liest nur aus — jeder Wert wird gegen das Dokument belegt, entschieden wird durch nachrechenbare Regeln.",
           metrics: [
@@ -117,10 +117,10 @@ export const t = {
           subtitle: "Lokales RAG-Wissenssystem mit Quellenpflicht",
           status: "Abgeschlossen · Open Source",
           demoCaption: "Live-Aufnahme mit echten Antworten · Sprecher und Untertitel · ca. 1 Min.",
-          description: "Verwandelt einen Ordner voller Dokumente — Anleitungen, Verträge, Garantien — in eine befragbare Wissensbasis. Jede Antwort nennt Datei und Seite. Suche und Ranking laufen komplett lokal. Ans Sprachmodell geht nur, was es zum Antworten braucht: bei kleinen Sammlungen das ganze Wissensgebiet, bei großen die besten Textstellen. Dasselbe Muster trägt überall, wo Antworten aus Richtlinien, Verträgen oder Handbüchern nachprüfbar sein müssen.",
+          description: "Verwandelt einen Ordner voller Dokumente — Anleitungen, Verträge, Garantien — in eine befragbare Wissensbasis. Jede Aussage zitiert den Wortlaut aus dem Dokument; erst wenn der Code dieses Zitat dort findet, gilt sie als belegt, mit Datei und Seite. Suche und Ranking laufen komplett lokal. Ans Sprachmodell geht nur, was es zum Antworten braucht: bei kleinen Sammlungen das ganze Wissensgebiet, bei großen die besten Textstellen. Dasselbe Muster trägt überall, wo Antworten aus Richtlinien, Verträgen oder Handbüchern nachprüfbar sein müssen.",
           metrics: [
             { value: "20/20", label: "Eval-Fragen korrekt und mit richtiger Quelle" },
-            { value: "36", label: "Offline-Unit-Tests in der CI" },
+            { value: "51/51", label: "Zitate wörtlich im Dokument gefunden" },
             { value: "100 %", label: "lokale Suche & Ranking, ohne LLM" },
           ],
         },
@@ -233,7 +233,7 @@ export const t = {
         f1: {
           tag: "PROOF [01]",
           title: "How the projects verify results",
-          body: "DocInspect detected 45 of 45 synthetic manipulations. Orakel answered 20 of 20 evaluation questions with citations. Autopilot passes 563 tests. Essensplan checks the cart after transfer.",
+          body: "DocInspect detected 45 of 45 synthetic manipulations. Orakel answered 20 of 20 evaluation questions with citations, and all 51 quotes were found verbatim in the documents. Autopilot passes 563 tests. Essensplan checks the cart after transfer.",
         },
         f2: {
           tag: "PROOF [02]",
@@ -312,7 +312,7 @@ export const t = {
         {
           title: "DocInspect",
           subtitle: "Checking payslips for credit applications",
-          status: "Private project · synthetic evaluation",
+          status: "Open source · synthetic evaluation",
           demoCaption: "Live recording with narration and subtitles · AI wait time sped up · approx. 1 min",
           description: "Checks a German payslip for manipulation in seconds: Does it add up? Are social security contributions, tax ID and social security number valid? Was the PDF edited afterwards? Does the employer exist? The AI only reads — every value is verified against the document, decisions come from rules you can recalculate.",
           metrics: [
@@ -326,10 +326,10 @@ export const t = {
           subtitle: "Local RAG Knowledge System with Mandatory Citations",
           status: "Completed · Open Source",
           demoCaption: "Live recording with real answers · narration and subtitles · approx. 1 min",
-          description: "Turns a folder full of documents — manuals, contracts, warranties — into a queryable knowledge base. Every answer names file and page. Search and ranking run fully local. The language model only receives what it needs to answer: the whole collection when it is small, the best passages when it is large. The same pattern applies wherever answers from policies, contracts or handbooks must be verifiable.",
+          description: "Turns a folder full of documents — manuals, contracts, warranties — into a queryable knowledge base. Every statement quotes the document verbatim; only once the code finds that quote there does it count as backed, with file and page. Search and ranking run fully local. The language model only receives what it needs to answer: the whole collection when it is small, the best passages when it is large. The same pattern applies wherever answers from policies, contracts or handbooks must be verifiable.",
           metrics: [
             { value: "20/20", label: "eval questions correct, with the right source" },
-            { value: "36", label: "offline unit tests in CI" },
+            { value: "51/51", label: "quotes found verbatim in the documents" },
             { value: "100%", label: "local search & ranking, no LLM" },
           ],
         },
